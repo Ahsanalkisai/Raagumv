@@ -15,9 +15,11 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 <div id="gate"><form id="gateForm" class="gbox" novalidate>
 <p class="gk">ޤުރްއާން ތިލާވަތުގެ ޢަމަލީ ވޯކްޝޮޕް</p>
 <h1>ރާގު ނަކަލުކުރުން</h1>
-<p class="gl">ވެބްސައިޓަށް ވަދެވޭނީ ވޯކްޝޮޕަށް ރަޖިސްޓްރީވި އީމެއިލް އެޑްރެހުންނެވެ.</p>
+<p class="gl">ވެބްސައިޓަށް ވަދެވޭނީ ވޯކްޝޮޕަށް ރަޖިސްޓްރީވި އީމެއިލް އެޑްރެހާއި އައިޑީ ކާޑު ނަންބަރުންނެވެ.</p>
 <label for="gateEmail">އީމެއިލް އެޑްރެސް</label>
 <input id="gateEmail" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com" required>
+<label for="gateId">އައިޑީ ކާޑު ނަންބަރު</label>
+<input id="gateId" type="password" autocomplete="current-password" autocapitalize="characters" dir="ltr" placeholder="A000000" required>
 <button id="gateBtn" type="submit">ވަންނަވާ</button>
 <p id="gateMsg" role="alert"></p>
 </form></div>
@@ -209,27 +211,31 @@ body:not(.locked) #gate{display:none}
 <script>
 (function(){
 var URL_='https://twfwiggurphdpflzsnrp.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR3ZndpZ2d1cnBoZHBmbHpzbnJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNzkzMDksImV4cCI6MjExMTk1NTMwOX0.hs5JDEI48uzfN_jioRqznZLT973nDnwmNXHn-KUMrp0';
-var $=function(i){return document.getElementById(i)},me=null;
+var $=function(i){return document.getElementById(i)};
 function rpc(fn,args){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(args)}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
-function store(v){try{if(v)localStorage.setItem('raagu_email',v);else localStorage.removeItem('raagu_email')}catch(e){}}
-function stored(){try{return localStorage.getItem('raagu_email')}catch(e){return null}}
-function render(d){me=d.email;$('pName').textContent=d.name||d.email;$('pEmail').textContent=d.email;
+function store(v){try{if(v)localStorage.setItem('raagu_token',v);else localStorage.removeItem('raagu_token');localStorage.removeItem('raagu_email')}catch(e){}}
+function stored(){try{return localStorage.getItem('raagu_token')}catch(e){return null}}
+var tok=null;
+function render(d){$('pName').textContent=d.name||d.email;$('pEmail').textContent=d.email;
  var ul=$('pTasks');ul.textContent='';var n=0;
  d.tasks.forEach(function(t){var li=document.createElement('li'),lb=document.createElement('label'),cb=document.createElement('input'),tx=document.createElement('span'),b=document.createElement('b');
   cb.type='checkbox';cb.checked=!!t.done;cb.id='task-'+t.id;if(t.done){n++;lb.className='done'}
   b.textContent=t.title;tx.appendChild(b);if(t.details){var sm=document.createElement('small');sm.textContent=t.details;tx.appendChild(sm)}
-  cb.addEventListener('change',function(){cb.disabled=true;$('pErr').textContent='';rpc('raagu_set_task',{p_email:me,p_task_id:t.id,p_done:cb.checked}).then(function(r){if(r&&r.ok)render(r);else throw 0}).catch(function(){cb.checked=!cb.checked;cb.disabled=false;$('pErr').textContent='ބަދަލު ސޭވެއް ނުކުރެވުނު. އަލުން މަސައްކަތްކުރައްވާ.'})});
+  cb.addEventListener('change',function(){cb.disabled=true;$('pErr').textContent='';rpc('raagu_set_task',{p_token:tok,p_task_id:t.id,p_done:cb.checked}).then(function(r){if(r&&r.ok)render(r);else throw 0}).catch(function(){cb.checked=!cb.checked;cb.disabled=false;$('pErr').textContent='ބަދަލު ސޭވެއް ނުކުރެވުނު. އަލުން މަސައްކަތްކުރައްވާ.'})});
   lb.appendChild(cb);lb.appendChild(tx);li.appendChild(lb);ul.appendChild(li)});
  $('pEmpty').hidden=d.tasks.length>0;
  $('pCount').textContent=d.tasks.length?(n+' / '+d.tasks.length):'';
  $('pBar').style.width=d.tasks.length?(100*n/d.tasks.length)+'%':'0'}
-function enter(d){store(d.email);render(d);document.body.classList.remove('locked')}
-function login(email,quiet){var btn=$('gateBtn'),msg=$('gateMsg');btn.disabled=true;if(!quiet)msg.textContent='';
- return rpc('raagu_profile',{p_email:email}).then(function(d){btn.disabled=false;if(d&&d.ok){enter(d)}else{store(null);if(!quiet)msg.textContent='މި އީމެއިލް އެޑްރެސް ރަޖިސްޓްރީވެފައެއް ނެތް.'}})
- .catch(function(){btn.disabled=false;if(!quiet)msg.textContent='ގުޅުމުގައި މައްސަލައެއް ދިމާވެއްޖެ. އަލުން މަސައްކަތްކުރައްވާ.'})}
-$('gateForm').addEventListener('submit',function(e){e.preventDefault();var v=$('gateEmail').value.trim();if(!v){$('gateMsg').textContent='އީމެއިލް އެޑްރެސް ޖައްސަވާ.';return}login(v,false)});
-$('logoutBtn').addEventListener('click',function(){store(null);me=null;document.body.classList.add('locked');$('gateEmail').value='';window.scrollTo(0,0)});
-var s0=stored();if(s0)login(s0,true);
+function enter(d,t){tok=t;store(t);render(d);document.body.classList.remove('locked')}
+function lock(){tok=null;store(null);document.body.classList.add('locked');$('gateEmail').value='';$('gateId').value='';window.scrollTo(0,0)}
+$('gateForm').addEventListener('submit',function(e){e.preventDefault();var btn=$('gateBtn'),msg=$('gateMsg'),em=$('gateEmail').value.trim(),id=$('gateId').value.trim();
+ if(!em||!id){msg.textContent='އީމެއިލް އެޑްރެހާއި އައިޑީ ކާޑު ނަންބަރު ޖައްސަވާ.';return}
+ btn.disabled=true;msg.textContent='';
+ rpc('raagu_login',{p_email:em,p_id:id}).then(function(d){btn.disabled=false;
+  if(d&&d.ok){enter(d,d.token)}else if(d&&d.locked){msg.textContent='ގިނަ ފަހަރު ގޯސްކޮށް ޖެއްސެވުމުގެ ސަބަބުން 15 މިނެޓަށް ހުއްޓުވިފައި.'}else{msg.textContent='އީމެއިލް އެޑްރެސް ނުވަތަ އައިޑީ ކާޑު ނަންބަރު ރަނގަޅެއް ނޫން.'}})
+ .catch(function(){btn.disabled=false;msg.textContent='ގުޅުމުގައި މައްސަލައެއް ދިމާވެއްޖެ. އަލުން މަސައްކަތްކުރައްވާ.'})});
+$('logoutBtn').addEventListener('click',function(){var t=tok;lock();if(t)rpc('raagu_logout',{p_token:t}).catch(function(){})});
+var s0=stored();if(s0)rpc('raagu_profile',{p_token:s0}).then(function(d){if(d&&d.ok)enter(d,s0);else store(null)}).catch(function(){});
 })();
 </script>
 </body></html>
