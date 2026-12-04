@@ -13,14 +13,15 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style></head><body class="locked">
 <div id="gate"><form id="gateForm" class="gbox" novalidate>
+<button type="button" class="gx" id="gateClose" aria-label="ލޮގިން ފޮތި ލައްޕާ">×</button>
 <p class="gk">ޤުރްއާން ތިލާވަތުގެ ޢަމަލީ ވޯކްޝޮޕް</p>
 <h1>ރާގު ނަކަލުކުރުން</h1>
-<p class="gl">ވެބްސައިޓަށް ވަދެވޭނީ ވޯކްޝޮޕަށް ރަޖިސްޓްރީވި އީމެއިލް އެޑްރެހާއި އައިޑީ ކާޑު ނަންބަރުންނެވެ.</p>
+<p class="gl">ރާގުތަކުގެ ތަފްޞީލާއި މަސައްކަތްތައް ފެންނާނީ ވޯކްޝޮޕަށް ރަޖިސްޓްރީވި އީމެއިލް އެޑްރެހާއި އައިޑީ ކާޑު ނަންބަރުން ލޮގިންވުމުންނެވެ.</p>
 <label for="gateEmail">އީމެއިލް އެޑްރެސް</label>
 <input id="gateEmail" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com" required>
-<label for="gateId">އައިޑީ ކާޑު ނަންބަރު <small>(އެޑްމިން: ޕާސްވޯޑު)</small></label>
+<label for="gateId">އައިޑީ ކާޑު ނަންބަރު <small>(އެޑްމިން، ފެސިލިޓޭޓަރު: ޕާސްވޯޑު)</small></label>
 <input id="gateId" type="password" autocomplete="current-password" autocapitalize="characters" dir="ltr" placeholder="A000000" required>
-<button id="gateBtn" type="submit">ވަންނަވާ</button>
+<button id="gateBtn" type="submit">ލޮގިން</button>
 <p id="gateMsg" role="alert"></p>
 </form></div>
 <style>
@@ -31,7 +32,7 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 .top nav a{text-decoration:none;white-space:nowrap;padding:2px 14px;border-radius:99px;font-size:15px;color:#DCE8FA}
 .top nav a:hover{background:var(--navy2);color:#fff}
 </style>
-<header class="top"><div class="wrap"><a class="brand" href="#home">ރާގު ނަކަލުކުރުން</a><button class="burger" id="burger" type="button" aria-label="މެނޫ" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><nav id="menu" aria-label="ބައިތައް"><a href="#profile">ޕްރޮފައިލް</a><a href="#fac" id="navFac" hidden>ދަރިވަރުންގެ ޕްރޮގްރެސް</a><a href="#admin" id="navAdmin" hidden>އެޑްމިން</a><a href="#steps">ފިޔަވަޅުތައް</a><a href="#fatihah">ފާތިޙާ</a><a href="#raagu">ތިން ރާގު</a><a href="#kandari">ފަހުދު</a><a href="#compare">އަޅާކިޔުން</a><a href="#practice">ފަރިތަކުރުން</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="#home">ރާގު ނަކަލުކުރުން</a><button type="button" class="lbtn pub" id="loginBtn" style="margin-inline-start:auto">ލޮގިން</button><button class="burger" id="burger" type="button" aria-label="މެނޫ" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><nav id="menu" aria-label="ބައިތައް"><a class="lk" href="#profile">ޕްރޮފައިލް</a><a href="#fac" id="navFac" hidden>ދަރިވަރުންގެ ޕްރޮގްރެސް</a><a href="#admin" id="navAdmin" hidden>އެޑްމިން</a><a href="#steps">ފިޔަވަޅުތައް</a><a href="#fatihah">ފާތިޙާ</a><a class="lk" href="#raagu">ތިން ރާގު</a><a class="lk" href="#kandari">ފަހުދު</a><a class="lk" href="#compare">އަޅާކިޔުން</a><a class="lk" href="#practice">ފަރިތަކުރުން</a></nav></div></header>
 <style>
 .hero{background:radial-gradient(900px 500px at 0% 0%,rgba(56,132,255,.55),transparent 60%),radial-gradient(700px 420px at 100% 100%,rgba(255,200,87,.16),transparent 60%),linear-gradient(135deg,#07173B 0%,#0D2E78 55%,#1650C0 100%);color:#fff;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;opacity:.04;background:repeating-conic-gradient(from 45deg at 50% 50%,var(--gold) 0 25%,transparent 0 50%) 0 0/56px 56px;mask-image:linear-gradient(to left,transparent 30%,#000)}
@@ -113,6 +114,7 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 .drill{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;font-size:15px}.drill li{background:#E3EEFD;border-radius:99px;padding:0 14px}.drill b{font:700 15px system-ui,sans-serif;color:var(--teal);margin-inline-end:6px}
 .chk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:15px}.chk span{border:1px dashed #E0A93B;border-radius:10px;padding:0 12px;background:#FFF8E6}
 </style>
+<section class="sec pub" id="locknote"><div class="wrap"><div class="locknote"><h2>ރާގުތަކުގެ ތަފްޞީލު</h2><p>ތިން ރާގުގެ ތަފްޞީލާއި، ރެކޯޑިންގތަކާއި، މަސައްކަތްތައް ފެންނާނީ ވޯކްޝޮޕަށް ރަޖިސްޓްރީވި ބައިވެރިން ލޮގިންވުމުންނެވެ.</p><button type="button" class="lbtn" id="loginBtn2">ލޮގިން</button></div></div></section>
 <style>
 .rtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .rtab{font:inherit;cursor:pointer;text-align:center;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 8px;display:grid;gap:2px;box-shadow:0 6px 18px rgba(16,45,110,.07);color:var(--ink);transition:transform .15s,border-color .15s}
@@ -208,7 +210,7 @@ footer{background:var(--navy);color:#A9C3EC;text-align:center;padding:26px 20px;
 <style>
 /* hamburger menu */
 .top .wrap{position:relative;justify-content:space-between}
-.burger{width:46px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-content:center;gap:5px;cursor:pointer;margin-inline-start:auto}
+.burger{width:46px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-content:center;gap:5px;cursor:pointer}body:not(.locked) .burger{margin-inline-start:auto}
 .burger span{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--navy);transition:transform .2s,opacity .2s}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
@@ -228,10 +230,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 </script>
 <style>
 /* login gate + profile */
-body.locked>*:not(#gate){display:none!important}
-body:not(.locked) #gate{display:none}
-#gate{min-height:100%;position:fixed;inset:0;overflow:auto;display:grid;place-items:center;padding:20px;background:radial-gradient(700px 380px at 100% 0%,rgba(59,130,246,.18),transparent 65%),radial-gradient(520px 320px at 0% 100%,rgba(255,200,87,.2),transparent 65%),var(--paper)}
-.gbox{width:min(100%,420px);background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 24px;box-shadow:0 18px 44px rgba(16,45,110,.14);display:grid;gap:10px}
+body.locked #profile,body.locked #raagu,body.locked .rpanel,body.locked #kandari,body.locked #compare,body.locked #practice,body.locked .lk{display:none!important}
+body:not(.locked) .pub{display:none!important}
+#gate{display:none}body.show-gate #gate{display:grid}body.show-gate{overflow:hidden}
+#gate{min-height:100%;position:fixed;inset:0;z-index:20;overflow:auto;place-items:center;padding:20px;background:radial-gradient(700px 380px at 100% 0%,rgba(59,130,246,.18),transparent 65%),radial-gradient(520px 320px at 0% 100%,rgba(255,200,87,.2),transparent 65%),var(--paper)}
+.gx{position:absolute;inset-inline-end:14px;top:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font:22px/1 system-ui,sans-serif;cursor:pointer;padding:0}
+.gbox button.gx{background:#fff;color:var(--ink);padding:0;font:22px/1 system-ui,sans-serif;border:1px solid var(--line);border-radius:50%}
+.lbtn{font:inherit;font-size:16px;font-weight:700;color:#fff;border:0;border-radius:99px;padding:4px 20px;cursor:pointer;background:linear-gradient(135deg,#3B82F6,#1746A2)}
+.locknote{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 8px 22px rgba(16,45,110,.08);display:grid;gap:10px;justify-items:start}.locknote h2{font-size:24px;color:var(--navy)}.locknote p{color:var(--mute)}
+.gbox{position:relative;width:min(100%,420px);background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 24px;box-shadow:0 18px 44px rgba(16,45,110,.14);display:grid;gap:10px}
 .gbox .gk{color:var(--teal);font-size:14px}.gbox h1{font-size:30px;color:var(--navy);line-height:1.6}.gbox .gl{color:var(--mute);font-size:15px;margin-bottom:6px}
 .gbox label{font-size:15px;color:var(--ink)}
 .gbox input{font:16px system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;width:100%;text-align:left}
@@ -307,8 +314,13 @@ function openRaagu(k,scroll){document.querySelectorAll('.rpanel').forEach(functi
  if(k&&scroll){var e=document.getElementById(scroll===true?'panel-'+k:scroll);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}}
 document.querySelectorAll('.rtab').forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-expanded')==='true';openRaagu(on?null:b.dataset.k,on?false:true)})});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var k=a.getAttribute('href').slice(1);
+ if(document.body.classList.contains('locked')&&LOCKED.indexOf(k)>=0){e.preventDefault();showGate(true);return}
  if(RK.indexOf(k)>=0){e.preventDefault();openRaagu(k,true)}else if(k==='evolution'){e.preventDefault();openRaagu('alafasy','evolution')}});
-function enter(d,t){tok=t;store(t);render(d);applyHidden(d.hidden);document.body.classList.remove('locked');var ad=d.role==='admin',sf=ad||d.role==='facilitator';$('admin').hidden=!ad;$('navAdmin').hidden=!ad;if(ad)arpc('raagu_admin_list',{});$('fac').hidden=!sf;$('navFac').hidden=!sf;if(sf)frpc('raagu_fac_list',{})}
+function showGate(o){document.body.classList.toggle('show-gate',o);if(o){$('gateMsg').textContent='';setTimeout(function(){$('gateEmail').focus()},50)}}
+$('loginBtn').addEventListener('click',function(){showGate(true)});$('loginBtn2').addEventListener('click',function(){showGate(true)});$('gateClose').addEventListener('click',function(){showGate(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')showGate(false)});
+var LOCKED=['profile','raagu','kandari','compare','practice','alafasy','maher','ghamdi','evolution'];
+function enter(d,t){tok=t;store(t);render(d);applyHidden(d.hidden);document.body.classList.remove('locked');showGate(false);var ad=d.role==='admin',sf=ad||d.role==='facilitator';$('admin').hidden=!ad;$('navAdmin').hidden=!ad;if(ad)arpc('raagu_admin_list',{});$('fac').hidden=!sf;$('navFac').hidden=!sf;if(sf)frpc('raagu_fac_list',{})}
 function frpc(fn,args,okMsg){args.p_token=tok;$('fMsg').textContent='';return rpc(fn,args).then(function(r){if(r&&r.ok){frender(r);if(okMsg)$('fMsg').textContent=okMsg;return true}$('fMsg').textContent=(r&&r.invalid)?'ޖެއްސެވި މަޢުލޫމާތު ރަނގަޅެއް ނޫން.':'މި ކަން ކުރުމުގެ ހުއްދައެއް ނެތް.';return false}).catch(function(){$('fMsg').textContent='ގުޅުމުގައި މައްސަލައެއް ދިމާވެއްޖެ. އަލުން މަސައްކަތްކުރައްވާ.';return false})}
 var fOpen={};
 function frender(r){var box=$('fList');box.textContent='';$('fEmpty').hidden=r.students.length>0;
@@ -350,7 +362,7 @@ function applyHidden(h){h=h||[];SECS.forEach(function(k){var off=h.indexOf(k)>=0
  var any=RK.some(function(k){return h.indexOf(k)<0});var rg=document.getElementById('raagu');if(rg)rg.hidden=!any;document.querySelectorAll('a[href="#raagu"]').forEach(function(a){a.style.display=any?'':'none'})}
 $('aStuForm').addEventListener('submit',function(e){e.preventDefault();arpc('raagu_admin_save_student',{p_email:$('aEmail').value,p_name:$('aName').value,p_id:$('aId').value,p_active:true,p_role:$('aRole').value},'އިތުރުކުރެވިއްޖެ.').then(function(ok){if(ok)e.target.reset()})});
 $('aPwForm').addEventListener('submit',function(e){e.preventDefault();arpc('raagu_admin_set_password',{p_new:$('aPw').value},'ޕާސްވޯޑު ބަދަލުކުރެވިއްޖެ.').then(function(ok){if(ok)$('aPw').value=''})});
-function lock(){$('admin').hidden=true;$('navAdmin').hidden=true;$('fac').hidden=true;$('navFac').hidden=true;$('fList').textContent='';tok=null;store(null);document.body.classList.add('locked');$('gateEmail').value='';$('gateId').value='';window.scrollTo(0,0)}
+function lock(){applyHidden([]);openRaagu(null,false);$('admin').hidden=true;$('navAdmin').hidden=true;$('fac').hidden=true;$('navFac').hidden=true;$('fList').textContent='';tok=null;store(null);document.body.classList.add('locked');$('gateEmail').value='';$('gateId').value='';window.scrollTo(0,0)}
 $('gateForm').addEventListener('submit',function(e){e.preventDefault();var btn=$('gateBtn'),msg=$('gateMsg'),em=$('gateEmail').value.trim(),id=$('gateId').value.trim();
  if(!em||!id){msg.textContent='އީމެއިލް އެޑްރެހާއި އައިޑީ ކާޑު ނަންބަރު ޖައްސަވާ.';return}
  btn.disabled=true;msg.textContent='';
