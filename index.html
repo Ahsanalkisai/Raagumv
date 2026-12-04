@@ -3,7 +3,7 @@
 <style>
 @font-face{font-family:"MV Aaamu FK";src:url("fonts/MVAammuFK-Bold.woff") format("woff"),url("fonts/MVAammuFK-Bold.ttf") format("truetype");font-weight:100 900;font-display:swap}
 :root{ /* layout: sticky nav, hero, then one long column; each reciter is a navy band followed by a five-step rail */
---navy:#0B2E6F;--navy2:#14429A;--paper:#F6FAFF;--sand:#E7F0FD;--teal:#1E66D0;--gold:#8CC8FF;--ink:#12213D;--mute:#5A6B87;--line:#D3E1F6;
+--navy:#0A1F4D;--navy2:#143A8C;--paper:#F7FAFF;--sand:#EAF2FF;--teal:#1D5FD1;--gold:#FFC857;--ink:#101B33;--mute:#56657F;--line:#D6E3F8;
 --dv:"MV Aaamu FK","MV Aammu FK","MV AammuFK","Aammu FK","AammuFK","MV Aammufk",Faruma,"MV Faseyha","Noto Sans Thaana",sans-serif;--ar:"KFGQPC HAFS Uthmanic Script","Amiri Quran",Amiri,serif;color-scheme:light}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{font-family:var(--dv);background:var(--paper);color:var(--ink);line-height:2;font-size:18px}
@@ -13,7 +13,7 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style></head><body>
 <style>
-.top{position:sticky;top:0;z-index:5;background:rgba(9,36,90,.96);color:#fff;border-bottom:1px solid #1F4FA8}
+.top{position:sticky;top:0;z-index:5;background:rgba(8,24,62,.96);color:#fff;border-bottom:1px solid #1F4FA8}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:60px}
 .brand{font-weight:700;color:var(--gold);white-space:nowrap;text-decoration:none}
 .top nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline-start:auto}
@@ -22,13 +22,13 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 </style>
 <header class="top"><div class="wrap"><a class="brand" href="#home">ރާގު ނަކަލުކުރުން</a><nav aria-label="ބައިތައް"><a href="#steps">ފިޔަވަޅުތައް</a><a href="#fatihah">ފާތިޙާ</a><a href="#alafasy">މިޝާރީ</a><a href="#maher">މާހިރު</a><a href="#ghamdi">ސަޢުދު</a><a href="#compare">އަޅާކިޔުން</a><a href="#practice">ފަރިތަކުރުން</a></nav></div></header>
 <style>
-.hero{background:linear-gradient(135deg,#08245A 0%,#0F3F9A 60%,#1C63D6 100%);color:#fff;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;opacity:.09;background:repeating-conic-gradient(from 45deg at 50% 50%,var(--gold) 0 25%,transparent 0 50%) 0 0/56px 56px;mask-image:linear-gradient(to left,transparent 30%,#000)}
+.hero{background:radial-gradient(900px 500px at 0% 0%,rgba(56,132,255,.55),transparent 60%),radial-gradient(700px 420px at 100% 100%,rgba(255,200,87,.16),transparent 60%),linear-gradient(135deg,#07173B 0%,#0D2E78 55%,#1650C0 100%);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.04;background:repeating-conic-gradient(from 45deg at 50% 50%,var(--gold) 0 25%,transparent 0 50%) 0 0/56px 56px;mask-image:linear-gradient(to left,transparent 30%,#000)}
 .hero .wrap{position:relative;padding-top:64px;padding-bottom:64px}
 .eye{color:var(--gold);font-weight:700;font-size:16px}
 .hero h1{font-size:clamp(32px,6vw,62px);margin:.1em 0}.hero p.lead{color:#CFE0F8;font-size:clamp(17px,2.2vw,22px);max-width:34em}
 .rc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:36px}
-.rc a{display:block;text-decoration:none;background:var(--navy2);border:1px solid #2C5FC0;border-radius:14px;padding:14px 18px;transition:transform .15s,border-color .15s}
+.rc a{display:block;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px);border-radius:14px;padding:14px 18px;transition:transform .15s,border-color .15s}
 .rc a:hover{transform:translateY(-3px);border-color:var(--gold)}
 .rc b{display:block;font:400 clamp(22px,2.6vw,30px)/1.9 var(--ar);color:var(--gold)}.rc span{font-size:15px;color:#DCE8FA}
 </style>
@@ -38,8 +38,8 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 .sec h2{font-size:clamp(24px,3.4vw,36px);color:var(--navy)}.sec .lead{color:var(--mute);margin-bottom:22px}
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:f}
 .flow div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;counter-increment:f}
-.flow div::before{content:counter(f);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font:700 16px/1 system-ui,sans-serif;margin-bottom:8px}
-.flow div:last-child{background:var(--navy);color:#fff;border-color:var(--navy)}.flow div:last-child::before{background:var(--gold);color:var(--navy)}
+.flow div::before{content:counter(f);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#3B82F6,#1746A2);color:#fff;font:700 16px/1 system-ui,sans-serif;margin-bottom:8px}
+.flow div:last-child{background:linear-gradient(135deg,#0D2E78,#1650C0);color:#fff;border-color:#0D2E78}.flow div:last-child::before{background:var(--gold);color:var(--navy)}
 .flow h3{font-size:19px}.flow p{font-size:15px;line-height:1.9;color:var(--mute)}.flow div:last-child p{color:#CFE0F8}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line);gap:1px}
 .feat div{background:#fff;padding:16px}.feat h3{font-size:18px;color:var(--teal)}.feat p{font-size:15px;line-height:1.9}
@@ -47,13 +47,13 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 <section class="sec" id="steps"><div class="wrap"><h2>ރާގެއް ނަކަލުކުރާނެ ފަސް ފިޔަވަޅު</h2><p class="lead">ކޮންމެ ރާގެއްވެސް ދަސްކުރާނީ މި ތަރުތީބުން</p><div class="flow"><div><h3>އަޑުއެހުން</h3><p>ނުކިޔަވައި، ސަމާލުކަމާއެކު އަޑުއެހުން</p></div><div><h3>ދެނެގަތުން</h3><p>ރާގުގައި ހުރި ކަންކަން ފާހަގަކުރުން</p></div><div><h3>ތަކުރާރުކުރުން</h3><p>ރެކޯޑިންގއާ އެކު، ބައިބަޔަށް ކިޔެވުން</p></div><div><h3>ފަރިތަކުރުން</h3><p>ރެކޯޑިންގ ނުލައި ކިޔެވުން</p></div><div><h3>އަމިއްލައަށް ކިޔެވުން</h3><p>މުޅި ސޫރަތް ގުޅުވައިގެން ކިޔެވުން</p></div></div>
 <h2 style="margin-top:48px">އަޑުއަހާއިރު ބަލާނެ ފަސް ކަމެއް</h2><p class="lead">ރާގެއް އުފެދެނީ މި ފަސް ކަމުން</p><div class="feat"><div><h3>ދުވެލި</h3><p>ހަލުވިތޯ، މެދުމިންތޯ، މަޑުތޯ؟</p></div><div><h3>ކަލިމަތައް ގުޅުވާގޮތް</h3><p>އެއް ނޭވާއިން ކިޔަވަނީ ކިހާ ބައެއް؟</p></div><div><h3>އަޑުގެ ހަރަކާތް</h3><p>އަޑު މައްޗަށާއި ތިރިއަށް ދަނީ ކޮން ތަނެއްގައި؟</p></div><div><h3>ނޭވާ</h3><p>ނޭވާ ނަގަނީ ކޮން ތަނަކުން؟</p></div><div><h3>އާޔަތް ނިންމާގޮތް</h3><p>ފަހު ކަލިމަ ދަމަނީ ކިހާ ވަރަކަށް؟</p></div></div></div></section>
 <style>
-.fat{background:linear-gradient(160deg,#08245A,#0F3F9A);color:#fff;text-align:center}.fat h2{color:var(--gold)}
+.fat{background:radial-gradient(800px 400px at 50% 0%,rgba(56,132,255,.4),transparent 65%),linear-gradient(160deg,#07173B,#0D2E78);color:#fff;text-align:center}.fat h2{color:var(--gold)}
 .qt{font:400 clamp(24px,3.8vw,44px)/2.4 var(--ar);max-width:22em;margin:14px auto 0;text-wrap:balance}.mk{color:var(--gold)}
 </style>
 <section class="sec fat" id="fatihah"><div class="wrap"><h2>ސޫރަތުލްފާތިޙާ</h2><div class="qt" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ <span class="mk">﴿١﴾</span> ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ <span class="mk">﴿٢﴾</span> ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ <span class="mk">﴿٣﴾</span> مَـٰلِكِ يَوْمِ ٱلدِّينِ <span class="mk">﴿٤﴾</span> إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ <span class="mk">﴿٥﴾</span> ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ <span class="mk">﴿٦﴾</span> صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ <span class="mk">﴿٧﴾</span></div></div></section>
 <style>
 .rec{padding-bottom:56px}.rec:nth-of-type(even){background:var(--sand)}
-.rh{background:linear-gradient(120deg,#0B2E6F,#1552C4);color:#fff;padding:36px max(20px,calc((100% - 1040px)/2));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.rh{background:linear-gradient(120deg,#07173B 0%,#0D2E78 55%,#1650C0 100%);color:#fff;padding:36px max(20px,calc((100% - 1040px)/2));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
 .rh h2{font-size:clamp(24px,3.6vw,40px)}.rar{font:400 clamp(24px,3vw,34px)/1.9 var(--ar);color:var(--gold)}
 .play{display:inline-flex;align-items:center;gap:12px;text-decoration:none;background:var(--gold);color:var(--navy);font-weight:700;border-radius:99px;padding:4px 22px 4px 8px;font-size:17px;transition:filter .15s}
 .play:hover{filter:brightness(1.08)}
@@ -61,16 +61,16 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 .play i::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-block:8px solid transparent;border-inline-end:13px solid var(--gold);transform:translateX(2px)}
 .au audio{width:min(100%,420px);display:block}.au audio[hidden],.au a[hidden]{display:none}
 .sts{max-width:1080px;margin:0 auto;padding:28px 20px 0;display:grid;gap:14px}
-.st{display:grid;grid-template-columns:auto 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.num{width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 20px/1 system-ui,sans-serif}
+.st{display:grid;grid-template-columns:auto 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 6px 18px rgba(16,45,110,.07)}
+.num{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#3B82F6,#1746A2);color:#fff;display:grid;place-items:center;font:700 20px/1 system-ui,sans-serif}
 .st h4{font-size:21px;color:var(--navy)}.bd{min-width:0}
-.pl{list-style:none;padding:0;display:grid;gap:2px}.pl li{padding-inline-start:16px;position:relative}.pl li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:7px;height:2px;background:var(--gold)}
+.pl{list-style:none;padding:0;display:grid;gap:2px}.pl li{padding-inline-start:16px;position:relative}.pl li::before{content:"";position:absolute;inset-inline-start:0;top:1em;width:7px;height:2px;background:var(--teal)}
 .focus{font-weight:700;color:var(--teal);font-size:21px;margin-bottom:4px}.focus small{display:block;font-weight:400;color:var(--mute);font-size:14px}
 .muted{color:var(--mute);font-size:15px}
 .ph{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px;font:400 clamp(22px,2.8vw,32px)/2.1 var(--ar)}
-.ph>span{background:var(--navy);color:#fff;border-radius:12px;padding:0 16px}
+.ph>span{background:linear-gradient(135deg,#0D2E78,#1650C0);color:#fff;border-radius:12px;padding:0 16px}
 .drill{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;font-size:15px}.drill li{background:#E3EEFD;border-radius:99px;padding:0 14px}.drill b{font:700 15px system-ui,sans-serif;color:var(--teal);margin-inline-end:6px}
-.chk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:15px}.chk span{border:1px dashed var(--gold);border-radius:10px;padding:0 12px;background:#F3F8FF}
+.chk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:15px}.chk span{border:1px dashed #E0A93B;border-radius:10px;padding:0 12px;background:#FFF8E6}
 </style>
 <section class="rec" id="alafasy">
 <header class="rh"><div><p class="eye">ރާގު 1</p><h2>މިޝާރީ ރާޝިދު އަލްޢަފާސީ</h2><p class="rar">مشاري راشد العفاسي</p></div><div class="au on-dark" data-a="alafasy"><audio controls preload="none" hidden src="audio/alafasy.mp3"></audio><a class="play" href="https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/1.mp3" target="_blank" rel="noopener"><i></i><span>ސޫރަތުލްފާތިޙާ އަޑުއެހުން</span></a></div></header>
@@ -103,7 +103,7 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 .cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:20px}
 .cmp div.c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px}
 .cmp b{font:400 26px/1.9 var(--ar);color:var(--teal)}
-.qs{display:grid;gap:8px}.qs p{background:var(--navy);color:#fff;border-radius:12px;padding:6px 18px}
+.qs{display:grid;gap:8px}.qs p{background:linear-gradient(120deg,#0D2E78,#1650C0);color:#fff;border-radius:12px;padding:6px 18px}
 .day{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .day div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.day b{display:block;font-size:24px;color:var(--teal)}
 footer{background:var(--navy);color:#A9C3EC;text-align:center;padding:26px 20px;font-size:15px}footer b{color:var(--gold);display:block;font-size:18px}
