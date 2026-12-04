@@ -31,7 +31,7 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 .top nav a{text-decoration:none;white-space:nowrap;padding:2px 14px;border-radius:99px;font-size:15px;color:#DCE8FA}
 .top nav a:hover{background:var(--navy2);color:#fff}
 </style>
-<header class="top"><div class="wrap"><a class="brand" href="#home">ރާގު ނަކަލުކުރުން</a><button class="burger" id="burger" type="button" aria-label="މެނޫ" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><nav id="menu" aria-label="ބައިތައް"><a href="#profile">ޕްރޮފައިލް</a><a href="#admin" id="navAdmin" hidden>އެޑްމިން</a><a href="#steps">ފިޔަވަޅުތައް</a><a href="#fatihah">ފާތިޙާ</a><a href="#alafasy">މިޝާރީ</a><a href="#maher">މާހިރު</a><a href="#ghamdi">ސަޢުދު</a><a href="#evolution">މިޝާރީގެ ބަދަލު</a><a href="#kandari">ފަހުދު</a><a href="#compare">އަޅާކިޔުން</a><a href="#practice">ފަރިތަކުރުން</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="#home">ރާގު ނަކަލުކުރުން</a><button class="burger" id="burger" type="button" aria-label="މެނޫ" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><nav id="menu" aria-label="ބައިތައް"><a href="#profile">ޕްރޮފައިލް</a><a href="#fac" id="navFac" hidden>ދަރިވަރުންގެ ޕްރޮގްރެސް</a><a href="#admin" id="navAdmin" hidden>އެޑްމިން</a><a href="#steps">ފިޔަވަޅުތައް</a><a href="#fatihah">ފާތިޙާ</a><a href="#alafasy">މިޝާރީ</a><a href="#maher">މާހިރު</a><a href="#ghamdi">ސަޢުދު</a><a href="#evolution">މިޝާރީގެ ބަދަލު</a><a href="#kandari">ފަހުދު</a><a href="#compare">އަޅާކިޔުން</a><a href="#practice">ފަރިތަކުރުން</a></nav></div></header>
 <style>
 .hero{background:radial-gradient(900px 500px at 0% 0%,rgba(56,132,255,.55),transparent 60%),radial-gradient(700px 420px at 100% 100%,rgba(255,200,87,.16),transparent 60%),linear-gradient(135deg,#07173B 0%,#0D2E78 55%,#1650C0 100%);color:#fff;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;opacity:.04;background:repeating-conic-gradient(from 45deg at 50% 50%,var(--gold) 0 25%,transparent 0 50%) 0 0/56px 56px;mask-image:linear-gradient(to left,transparent 30%,#000)}
@@ -58,21 +58,27 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 <section class="sec" id="profile"><div class="wrap"><div class="pcard">
 <div class="phead"><div><p class="eye">ޕްރޮފައިލް</p><h2 id="pName"></h2><p class="pmail" id="pEmail" dir="ltr"></p></div><button type="button" class="lo" id="logoutBtn">ލޮގްއައުޓް</button></div>
 <div class="pprog"><div class="bar"><i id="pBar"></i></div><span id="pCount"></span></div>
-<h3>ކުރަންޖެހޭ މަސައްކަތްތައް</h3>
+<h3 id="pTasksH">ކުރަންޖެހޭ މަސައްކަތްތައް</h3>
 <ul class="tlist" id="pTasks"></ul>
 <p class="muted" id="pEmpty" hidden>އަދި މަސައްކަތެއް ހަމަޖައްސާފައެއް ނެތް.</p>
 <p class="muted" id="pErr" role="alert"></p>
 </div></div></section>
+<section class="sec" id="fac" hidden><div class="wrap adm">
+<h2>ދަރިވަރުންގެ ޕްރޮގްރެސް</h2><p class="lead">ހުއްދަދީފައިވާ ދަރިވަރުންނާއި، ކޮންމެ ދަރިވަރެއްގެ މަސައްކަތްތައް</p>
+<p class="muted" id="fMsg" role="alert"></p>
+<div id="fList" class="flist"></div><p class="muted" id="fEmpty">އަދި ހުއްދަދީފައިވާ ދަރިވަރަކު ނެތް.</p>
+</div></section>
 <section class="sec alt" id="admin" hidden><div class="wrap adm">
 <h2>އެޑްމިން</h2><p class="lead">ދަރިވަރުންނާއި، މަސައްކަތްތަކާއި، ވެބްސައިޓުގެ ބައިތައް ބެލެހެއްޓުން</p>
 <p class="muted" id="aMsg" role="alert"></p>
-<div class="acard"><h3>ދަރިވަރަކު އިތުރުކުރުން</h3>
+<div class="acard"><h3>ދަރިވަރަކު ނުވަތަ ފެސިލިޓޭޓަރަކު އިތުރުކުރުން</h3>
 <form id="aStuForm" class="aform" novalidate>
 <label for="aEmail">އީމެއިލް އެޑްރެސް</label><input id="aEmail" type="email" dir="ltr" autocomplete="off" required>
 <label for="aName">ނަން</label><input id="aName" type="text" autocomplete="off">
-<label for="aId">އައިޑީ ކާޑު ނަންބަރު (ދަރިވަރުގެ ޕާސްވޯޑު)</label><input id="aId" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" required>
+<label for="aRole">ބާވަތް</label><select id="aRole"><option value="student">ދަރިވަރު</option><option value="facilitator">ފެސިލިޓޭޓަރު</option></select>
+<label for="aId">ދަރިވަރެއް ނަމަ އައިޑީ ކާޑު ނަންބަރު؛ ފެސިލިޓޭޓަރެއް ނަމަ ޕާސްވޯޑު (މަދުވެގެން 8 އަކުރު)</label><input id="aId" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" required>
 <button type="submit">އިތުރުކޮށް ހުއްދަދޭ</button></form></div>
-<div class="acard"><h3>ދަރިވަރުން <span id="aStuCount"></span></h3><ul class="alist" id="aStudents"></ul><p class="muted" id="aStuEmpty">އަދި ދަރިވަރަކު އިތުރުކޮށްފައެއް ނެތް.</p></div>
+<div class="acard"><h3>ދަރިވަރުންނާއި ފެސިލިޓޭޓަރުން <span id="aStuCount"></span></h3><ul class="alist" id="aStudents"></ul><p class="muted" id="aStuEmpty">އަދި ދަރިވަރަކު އިތުރުކޮށްފައެއް ނެތް.</p></div>
 <div class="acard"><h3>މަސައްކަތްތައް</h3><ul class="alist" id="aTasks"></ul><p class="muted" id="aTaskEmpty">އަދި މަސައްކަތެއް ހަމަޖައްސާފައެއް ނެތް.</p></div>
 <div class="acard"><h3>ވެބްސައިޓުގެ ބައިތައް</h3><p class="muted">ފޮރުވާ ބައެއް ދަރިވަރުންނަކަށް ނުފެންނާނެ.</p><ul class="alist" id="aSections"></ul></div>
 <div class="acard"><h3>އެޑްމިންގެ ޕާސްވޯޑު ބަދަލުކުރުން</h3>
@@ -234,6 +240,19 @@ body:not(.locked) #gate{display:none}
 .alist li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--paper)}
 .alist li.off{opacity:.6}.alist .who{min-width:0}.alist .who b{display:block;font-size:17px}.alist .who span{display:block;font:14px system-ui,sans-serif;color:var(--mute);direction:ltr;text-align:right;overflow-wrap:anywhere}
 .alist .act{display:flex;gap:8px;align-items:center}.pill{font-size:13px;border-radius:99px;padding:0 12px;background:#E3F5E8;color:#17663A}.off .pill{background:#FDE7E7;color:#B42318}
+.tlist .fb{display:block;font-style:normal;margin-top:6px;padding:4px 12px;border-radius:10px;background:#FFF8E6;border:1px dashed #E0A93B;font-size:15px;color:var(--ink)}
+.pprog[hidden]{display:none}.fstu .cnt,#pCount{direction:ltr;unicode-bidi:isolate}
+.flist{display:grid;gap:10px}
+.fstu{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 16px;box-shadow:0 6px 18px rgba(16,45,110,.06)}
+.fstu summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;list-style:none}
+.fstu summary::-webkit-details-marker{display:none}
+.fstu .who b{display:block;font-size:18px;color:var(--navy)}.fstu .who span{display:block;font:14px system-ui,sans-serif;color:var(--mute);direction:ltr;text-align:right;overflow-wrap:anywhere}
+.fstu .cnt{font:700 16px system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#3B82F6,#1746A2);border-radius:99px;padding:4px 14px;white-space:nowrap}
+.ftask{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:8px}
+.fth{display:flex;justify-content:space-between;align-items:center;gap:10px}.fth b{font-size:17px}
+.ftask.off .pill{background:#FDE7E7;color:#B42318}
+.ftask textarea{font:inherit;font-size:16px;line-height:1.9;border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;width:100%;resize:vertical}
+.ftask button{font:inherit;font-size:15px;justify-self:start;border-radius:10px;padding:4px 16px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--teal)}
 .tlist .done{background:#EEF6FF;border-color:#BFD8FF}.tlist .done b{text-decoration:line-through;color:var(--mute)}
 </style>
 <script>
@@ -249,17 +268,32 @@ function render(d){if(d.hidden)applyHidden(d.hidden);$('pName').textContent=d.na
  d.tasks.forEach(function(t){var li=document.createElement('li'),lb=document.createElement('label'),cb=document.createElement('input'),tx=document.createElement('span'),b=document.createElement('b');
   cb.type='checkbox';cb.checked=!!t.done;cb.id='task-'+t.id;if(t.done){n++;lb.className='done'}
   b.textContent=t.title;tx.appendChild(b);if(t.details){var sm=document.createElement('small');sm.textContent=t.details;tx.appendChild(sm)}
+  if(t.feedback){var fb=document.createElement('em');fb.className='fb';fb.textContent='ފެސިލިޓޭޓަރުގެ ފީޑްބެކް: '+t.feedback;tx.appendChild(fb)}
   cb.addEventListener('change',function(){cb.disabled=true;$('pErr').textContent='';rpc('raagu_set_task',{p_token:tok,p_task_id:t.id,p_done:cb.checked}).then(function(r){if(r&&r.ok)render(r);else throw 0}).catch(function(){cb.checked=!cb.checked;cb.disabled=false;$('pErr').textContent='ބަދަލު ސޭވެއް ނުކުރެވުނު. އަލުން މަސައްކަތްކުރައްވާ.'})});
   lb.appendChild(cb);lb.appendChild(tx);li.appendChild(lb);ul.appendChild(li)});
- $('pEmpty').hidden=d.tasks.length>0;
+ var stu=!d.role||d.role==='student';document.querySelector('.pprog').hidden=!stu;$('pTasksH').hidden=!stu;
+ $('pEmpty').hidden=!stu||d.tasks.length>0;
  $('pCount').textContent=d.tasks.length?(n+' / '+d.tasks.length):'';
  $('pBar').style.width=d.tasks.length?(100*n/d.tasks.length)+'%':'0'}
-function enter(d,t){tok=t;store(t);render(d);applyHidden(d.hidden);document.body.classList.remove('locked');var ad=d.role==='admin';$('admin').hidden=!ad;$('navAdmin').hidden=!ad;if(ad)arpc('raagu_admin_list',{})}
+function enter(d,t){tok=t;store(t);render(d);applyHidden(d.hidden);document.body.classList.remove('locked');var ad=d.role==='admin',sf=ad||d.role==='facilitator';$('admin').hidden=!ad;$('navAdmin').hidden=!ad;if(ad)arpc('raagu_admin_list',{});$('fac').hidden=!sf;$('navFac').hidden=!sf;if(sf)frpc('raagu_fac_list',{})}
+function frpc(fn,args,okMsg){args.p_token=tok;$('fMsg').textContent='';return rpc(fn,args).then(function(r){if(r&&r.ok){frender(r);if(okMsg)$('fMsg').textContent=okMsg;return true}$('fMsg').textContent=(r&&r.invalid)?'ޖެއްސެވި މަޢުލޫމާތު ރަނގަޅެއް ނޫން.':'މި ކަން ކުރުމުގެ ހުއްދައެއް ނެތް.';return false}).catch(function(){$('fMsg').textContent='ގުޅުމުގައި މައްސަލައެއް ދިމާވެއްޖެ. އަލުން މަސައްކަތްކުރައްވާ.';return false})}
+var fOpen={};
+function frender(r){var box=$('fList');box.textContent='';$('fEmpty').hidden=r.students.length>0;
+ r.students.forEach(function(st){var n=st.tasks.filter(function(t){return t.done}).length,dt=el('details',null,'fstu'),sm=el('summary'),w=el('span',null,'who');
+  dt.open=!!fOpen[st.email];dt.addEventListener('toggle',function(){fOpen[st.email]=dt.open});
+  w.appendChild(el('b',st.name||st.email));w.appendChild(el('span',st.email));sm.appendChild(w);sm.appendChild(el('span',n+' / '+st.tasks.length,'cnt'));dt.appendChild(sm);
+  if(!st.tasks.length)dt.appendChild(el('p','އަދި މަސައްކަތެއް ހަމަޖައްސާފައެއް ނެތް.','muted'));
+  st.tasks.forEach(function(t){var row=el('div',null,'ftask'+(t.done?'':' off')),hd=el('div',null,'fth'),ta=document.createElement('textarea'),bt=el('button','ފީޑްބެކް ސޭވްކުރޭ');
+   hd.appendChild(el('b',t.title));hd.appendChild(el('span',t.done?'ނިމިފައި':'ނުނިމޭ','pill'));row.appendChild(hd);
+   ta.rows=2;ta.maxLength=2000;ta.value=t.feedback||'';ta.id='fb-'+st.email+'-'+t.id;ta.setAttribute('aria-label','ފީޑްބެކް');ta.placeholder='ފީޑްބެކް';
+   bt.type='button';bt.addEventListener('click',function(){bt.disabled=true;frpc('raagu_fac_set_feedback',{p_email:st.email,p_task_id:t.id,p_text:ta.value},'ފީޑްބެކް ސޭވްކުރެވިއްޖެ.').then(function(){bt.disabled=false})});
+   row.appendChild(ta);row.appendChild(bt);dt.appendChild(row)});
+  box.appendChild(dt)})}
 function el(tag,txt,cls){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
 function arpc(fn,args,okMsg){args.p_token=tok;$('aMsg').textContent='';return rpc(fn,args).then(function(r){if(r&&r.ok){if(r.students)arender(r);if(okMsg)$('aMsg').textContent=okMsg;return true}$('aMsg').textContent=(r&&r.invalid)?'ޖެއްސެވި މަޢުލޫމާތު ރަނގަޅެއް ނޫން.':'މި ކަން ކުރުމުގެ ހުއްދައެއް ނެތް.';return false}).catch(function(){$('aMsg').textContent='ގުޅުމުގައި މައްސަލައެއް ދިމާވެއްޖެ. އަލުން މަސައްކަތްކުރައްވާ.';return false})}
 function arender(r){var ul=$('aStudents');ul.textContent='';
  r.students.forEach(function(st){var li=el('li',null,st.active?'':'off'),w=el('div',null,'who'),ac=el('div',null,'act');
-  w.appendChild(el('b',st.name||st.email));w.appendChild(el('span',st.email+'  ·  '+(st.id_card||'')));w.appendChild(el('span',st.done+' / '+st.total));
+  var fc=st.role==='facilitator';w.appendChild(el('b',(st.name||st.email)+(fc?' (ފެސިލިޓޭޓަރު)':'')));w.appendChild(el('span',st.email+(fc?'':'  ·  '+(st.id_card||''))));if(!fc)w.appendChild(el('span',st.done+' / '+st.total));
   ac.appendChild(el('span',st.active?'ހުއްދަދީފައި':'ހުއްޓުވާފައި','pill'));
   var bt=el('button',st.active?'ހުއްޓުވާ':'ހުއްދަދޭ');bt.type='button';bt.addEventListener('click',function(){bt.disabled=true;arpc('raagu_admin_set_active',{p_email:st.email,p_active:!st.active})});ac.appendChild(bt);
   li.appendChild(w);li.appendChild(ac);ul.appendChild(li);});
@@ -279,9 +313,9 @@ function arender(r){var ul=$('aStudents');ul.textContent='';
 var SECS=['steps','fatihah','alafasy','evolution','kandari','maher','ghamdi','compare','practice'];
 function applyHidden(h){h=h||[];SECS.forEach(function(k){var off=h.indexOf(k)>=0,e=document.getElementById(k);if(e)e.hidden=off;
  document.querySelectorAll('a[href="#'+k+'"]').forEach(function(a){a.hidden=off;a.style.display=off?'none':''})})}
-$('aStuForm').addEventListener('submit',function(e){e.preventDefault();arpc('raagu_admin_save_student',{p_email:$('aEmail').value,p_name:$('aName').value,p_id:$('aId').value,p_active:true},'ދަރިވަރު އިތުރުކުރެވިއްޖެ.').then(function(ok){if(ok)e.target.reset()})});
+$('aStuForm').addEventListener('submit',function(e){e.preventDefault();arpc('raagu_admin_save_student',{p_email:$('aEmail').value,p_name:$('aName').value,p_id:$('aId').value,p_active:true,p_role:$('aRole').value},'އިތުރުކުރެވިއްޖެ.').then(function(ok){if(ok)e.target.reset()})});
 $('aPwForm').addEventListener('submit',function(e){e.preventDefault();arpc('raagu_admin_set_password',{p_new:$('aPw').value},'ޕާސްވޯޑު ބަދަލުކުރެވިއްޖެ.').then(function(ok){if(ok)$('aPw').value=''})});
-function lock(){$('admin').hidden=true;$('navAdmin').hidden=true;tok=null;store(null);document.body.classList.add('locked');$('gateEmail').value='';$('gateId').value='';window.scrollTo(0,0)}
+function lock(){$('admin').hidden=true;$('navAdmin').hidden=true;$('fac').hidden=true;$('navFac').hidden=true;$('fList').textContent='';tok=null;store(null);document.body.classList.add('locked');$('gateEmail').value='';$('gateId').value='';window.scrollTo(0,0)}
 $('gateForm').addEventListener('submit',function(e){e.preventDefault();var btn=$('gateBtn'),msg=$('gateMsg'),em=$('gateEmail').value.trim(),id=$('gateId').value.trim();
  if(!em||!id){msg.textContent='އީމެއިލް އެޑްރެހާއި އައިޑީ ކާޑު ނަންބަރު ޖައްސަވާ.';return}
  btn.disabled=true;msg.textContent='';
