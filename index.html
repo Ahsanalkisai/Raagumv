@@ -90,6 +90,7 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 <div class="phead"><div><p class="eye">ޕްރޮފައިލް</p><h2 id="pName"></h2><p class="pmail" id="pEmail" dir="ltr"></p></div><button type="button" class="lo" id="logoutBtn">ލޮގްއައުޓް</button></div>
 <div class="pprog"><div class="bar"><i id="pBar"></i></div><span id="pCount"></span></div>
 <h3 id="pTasksH">ކުރަންޖެހޭ މަސައްކަތްތައް</h3>
+<div class="ptabs" id="pTabs" role="tablist"></div>
 <ul class="tlist" id="pTasks"></ul>
 <p class="muted" id="pEmpty" hidden>އަދި މަސައްކަތެއް ހަމަޖައްސާފައެއް ނެތް.</p>
 <p class="muted" id="pErr" role="alert"></p>
@@ -255,6 +256,11 @@ body:not(.locked) .pub{display:none!important}
 .pprog{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--mute)}
 .bar{flex:1;height:10px;border-radius:9px;background:var(--sand);overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#3B82F6,#1746A2);transition:width .3s}
 .pcard h3{font-size:20px;color:var(--navy)}
+.ptabs{display:flex;gap:8px}.ptabs:empty{display:none}
+.ptabs button{flex:1 1 0;min-width:0;font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:6px 4px;display:grid;gap:0;justify-items:center;color:var(--navy)}
+.ptabs b{font-size:18px;white-space:nowrap}.ptabs span{font:13px system-ui,sans-serif;color:var(--mute);direction:ltr;unicode-bidi:isolate}
+.ptabs button[aria-selected="true"]{background:linear-gradient(135deg,#0D2E78,#1650C0);border-color:#0D2E78}
+.ptabs button[aria-selected="true"] b{color:var(--gold)}.ptabs button[aria-selected="true"] span{color:#DCE8FA}
 .tlist{list-style:none;padding:0;display:grid;gap:10px}
 .tlist label{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;background:var(--paper)}
 .tlist input{width:24px;height:24px;margin-top:8px;accent-color:#1D5FD1}
@@ -295,6 +301,7 @@ function rpc(fn,args){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',header
 function store(v){try{if(v)localStorage.setItem('raagu_token',v);else localStorage.removeItem('raagu_token');localStorage.removeItem('raagu_email')}catch(e){}}
 function stored(){try{return localStorage.getItem('raagu_token')}catch(e){return null}}
 var tok=null;
+var RK=['alafasy','maher','ghamdi'],curTab=null;
 function taskItem(t){var li=document.createElement('li'),lb=document.createElement('label'),cb=document.createElement('input'),tx=document.createElement('span'),b=document.createElement('b');
  cb.type='checkbox';cb.checked=!!t.done;if(t.done)lb.className='done';
  b.textContent=t.title;tx.appendChild(b);if(t.details){var sm=document.createElement('small');sm.textContent=t.details;tx.appendChild(sm)}
@@ -302,15 +309,23 @@ function taskItem(t){var li=document.createElement('li'),lb=document.createEleme
  cb.addEventListener('change',function(){cb.disabled=true;$('pErr').textContent='';rpc('raagu_set_task',{p_token:tok,p_task_id:t.id,p_done:cb.checked}).then(function(r){if(r&&r.ok)render(r);else throw 0}).catch(function(){cb.checked=!cb.checked;cb.disabled=false;$('pErr').textContent='ބަދަލު ސޭވެއް ނުކުރެވުނު. އަލުން މަސައްކަތްކުރައްވާ.'})});
  lb.appendChild(cb);lb.appendChild(tx);li.appendChild(lb);return li}
 function render(d){if(d.hidden)applyHidden(d.hidden);$('pName').textContent=d.name||d.email;$('userChip').textContent=d.name||d.email;$('pEmail').textContent=d.email;
- var ul=$('pTasks');ul.textContent='';var n=0;
+ var ul=$('pTasks');ul.textContent='';var n=0,groups={},order=[];
  document.querySelectorAll('.rtask').forEach(function(x){x.hidden=true;x.querySelector('ul').textContent=''});
- d.tasks.forEach(function(t){if(t.done)n++;ul.appendChild(taskItem(t));
+ d.tasks.forEach(function(t){if(t.done)n++;var g=RK.indexOf(t.section)>=0?t.section:'other';if(!groups[g]){groups[g]=[]}groups[g].push(t);
   if(t.section){var sl=document.querySelector('.rtask[data-sec="'+t.section+'"]');if(sl){sl.hidden=false;sl.querySelector('ul').appendChild(taskItem(t))}}});
+ RK.concat(['other']).forEach(function(g){if(groups[g])order.push(g)});
+ if(order.indexOf(curTab)<0)curTab=order[0]||null;
+ var tb=$('pTabs');tb.textContent='';
+ if(order.length>1||(order.length===1&&order[0]!=='other')){order.forEach(function(g){var bt=document.createElement('button'),lb=document.createElement('b'),ct=document.createElement('span');
+  bt.type='button';bt.setAttribute('role','tab');bt.setAttribute('aria-selected',g===curTab?'true':'false');
+  lb.textContent=g==='other'?'އެހެނިހެން':'ރާގު '+(RK.indexOf(g)+1);ct.textContent=groups[g].filter(function(t){return t.done}).length+' / '+groups[g].length;
+  bt.appendChild(lb);bt.appendChild(ct);bt.addEventListener('click',function(){curTab=g;render(d)});tb.appendChild(bt)})}
+ (groups[curTab]||[]).forEach(function(t){ul.appendChild(taskItem(t))});
  var stu=!d.role||d.role==='student';document.querySelector('.pprog').hidden=!stu;$('pTasksH').hidden=!stu;
  $('pEmpty').hidden=!stu||d.tasks.length>0;
  $('pCount').textContent=d.tasks.length?(n+' / '+d.tasks.length):'';
  $('pBar').style.width=d.tasks.length?(100*n/d.tasks.length)+'%':'0'}
-var RK=['alafasy','maher','ghamdi'];
+
 function openRaagu(k,scroll){document.querySelectorAll('.rpanel').forEach(function(p){p.classList.toggle('open',p.dataset.k===k)});
  document.querySelectorAll('.rc a').forEach(function(b){b.setAttribute('aria-expanded',b.dataset.k===k?'true':'false')});
  if(k&&scroll){var e=document.getElementById(scroll===true?'panel-'+k:scroll);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}}
