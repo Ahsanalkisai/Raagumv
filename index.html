@@ -109,6 +109,7 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 <div class="rtask" data-sec="ghamdi" hidden><h3>މި ރާގުގެ މަސައްކަތްތައް</h3><ul class="tlist"></ul></div></div>
 <section class="sec" id="profile"><div class="wrap"><div class="pcard">
 <div class="phead"><div><p class="eye">ޕްރޮފައިލް</p><h2 id="pName"></h2><p class="pmail" id="pEmail" dir="ltr"></p></div><button type="button" class="lo" id="logoutBtn">ލޮގްއައުޓް</button></div>
+<div class="vas" id="viewAs" hidden><span>ބަލާ ގޮތް</span><button type="button" data-as="">އެޑްމިން</button><button type="button" data-as="facilitator">ފެސިލިޓޭޓަރު</button><button type="button" data-as="student">ދަރިވަރު</button></div>
 <div class="pprog"><div class="bar"><i id="pBar"></i></div><span id="pCount"></span></div>
 <h3 id="pTasksH">ކުރަންޖެހޭ މަސައްކަތްތައް</h3>
 <div class="ptabs" id="pTabs" role="tablist"></div>
@@ -274,6 +275,7 @@ body:not(.locked) .pub{display:none!important}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 22px rgba(16,45,110,.08);display:grid;gap:14px}
 .phead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .phead .eye{color:var(--teal);font-size:14px}.pmail{color:var(--mute);font:15px system-ui,sans-serif;text-align:right}
+.vas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px;padding:10px 14px;background:var(--sand);border:1px solid var(--line);border-radius:14px}.vas[hidden]{display:none}.vas span{color:var(--mute);font-size:15px;margin-inline-end:4px}.vas button{font:inherit;font-size:15px;background:#fff;color:var(--teal);border:1px solid var(--line);border-radius:99px;padding:2px 16px;cursor:pointer}.vas button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 .lo{font:inherit;font-size:15px;background:#fff;color:var(--teal);border:1px solid var(--line);border-radius:99px;padding:2px 18px;cursor:pointer}
 .pprog{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--mute)}
 .bar{flex:1;height:10px;border-radius:9px;background:var(--sand);overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#3B82F6,#1746A2);transition:width .3s}
@@ -349,7 +351,7 @@ function taskItem(t,locked,frozen){var li=document.createElement('li'),lb=docume
  if(frozen)cb.disabled=true;
  b.textContent=t.title;tx.appendChild(b);if(t.details){var sm=document.createElement('small');sm.textContent=t.details;tx.appendChild(sm)}
  if(t.feedback){var fb=document.createElement('em');fb.className='fb';fb.textContent='ފެސިލިޓޭޓަރުގެ ފީޑްބެކް: '+t.feedback;tx.appendChild(fb)}
- cb.addEventListener('change',function(){cb.disabled=true;$('pErr').textContent='';rpc('raagu_set_task',{p_token:tok,p_task_id:t.id,p_done:cb.checked}).then(function(r){if(r&&r.ok)render(r);else throw 0}).catch(function(){cb.checked=!cb.checked;cb.disabled=false;$('pErr').textContent='ބަދަލު ސޭވެއް ނުކުރެވުނު. އަލުން މަސައްކަތްކުރައްވާ.'})});
+ cb.addEventListener('change',function(){cb.disabled=true;$('pErr').textContent='';rpc('raagu_set_task',{p_token:tok,p_task_id:t.id,p_done:cb.checked,p_as:viewAs}).then(function(r){if(r&&r.ok)render(r);else throw 0}).catch(function(){cb.checked=!cb.checked;cb.disabled=false;$('pErr').textContent='ބަދަލު ސޭވެއް ނުކުރެވުނު. އަލުން މަސައްކަތްކުރައްވާ.'})});
  lb.appendChild(cb);lb.appendChild(tx);li.appendChild(lb);return li}
 function groupItems(g,arr){if(g==='other')return arr.map(function(t){return taskItem(t)});
  return arr.map(function(t,i){var locked=i>0&&!arr[i-1].done,frozen=!!t.done&&i<arr.length-1&&!!arr[i+1].done;return function(){return taskItem(t,locked&&!t.done,frozen)}}).map(function(f){return f()})}
@@ -394,7 +396,9 @@ function showGate(o){document.body.classList.toggle('show-gate',o);if(o){$('gate
 $('loginBtn').addEventListener('click',function(){showGate(true)});$('loginBtn2').addEventListener('click',function(){showGate(true)});$('gateClose').addEventListener('click',function(){showGate(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')showGate(false)});
 var LOCKED=['steps','fatihah','profile','raagu','kandari','compare','practice','alafasy','maher','ghamdi','evolution'];
-function enter(d,t){tok=t;store(t);render(d);applyHidden(d.hidden);document.body.classList.remove('locked');document.body.classList.add('app');show('home');showGate(false);var ad=d.role==='admin',sf=ad||d.role==='facilitator';$('admin').hidden=!ad;$('navAdmin').hidden=!ad;if(ad)arpc('raagu_admin_list',{});$('fac').hidden=!sf;$('navFac').hidden=!sf;if(sf)frpc('raagu_fac_list',{})}
+var viewAs=null;try{viewAs=localStorage.getItem('raagu_as')||null}catch(e){}
+function setAs(v){viewAs=v||null;try{if(viewAs)localStorage.setItem('raagu_as',viewAs);else localStorage.removeItem('raagu_as')}catch(e){}}
+function enter(d,t,keep){tok=t;store(t);render(d);applyHidden(d.hidden);document.body.classList.remove('locked');document.body.classList.add('app');show(keep||'home');showGate(false);var real=d.real_role||d.role;if(real!=='admin')setAs(null);$('viewAs').hidden=real!=='admin';[].forEach.call($('viewAs').querySelectorAll('button'),function(b){b.classList.toggle('on',(b.dataset.as||'admin')===d.role)});var ad=d.role==='admin',sf=ad||d.role==='facilitator';$('admin').hidden=!ad;$('navAdmin').hidden=!ad;if(ad)arpc('raagu_admin_list',{});$('fac').hidden=!sf;$('navFac').hidden=!sf;if(sf)frpc('raagu_fac_list',{})}
 function frpc(fn,args,okMsg){args.p_token=tok;$('fMsg').textContent='';return rpc(fn,args).then(function(r){if(r&&r.ok){frender(r);if(okMsg)$('fMsg').textContent=okMsg;return true}$('fMsg').textContent=(r&&r.invalid)?'ޖެއްސެވި މަޢުލޫމާތު ރަނގަޅެއް ނޫން.':'މި ކަން ކުރުމުގެ ހުއްދައެއް ނެތް.';return false}).catch(function(){$('fMsg').textContent='ގުޅުމުގައި މައްސަލައެއް ދިމާވެއްޖެ. އަލުން މަސައްކަތްކުރައްވާ.';return false})}
 var fOpen={};
 function frender(r){var box=$('fList');box.textContent='';$('fEmpty').hidden=r.students.length>0;
@@ -436,7 +440,7 @@ function applyHidden(h){h=h||[];SECS.forEach(function(k){var off=h.indexOf(k)>=0
  var any=RK.some(function(k){return h.indexOf(k)<0});var rg=document.getElementById('raagu');if(rg)rg.hidden=!any;document.querySelectorAll('a[href="#raagu"]').forEach(function(a){a.style.display=any?'':'none'})}
 $('aStuForm').addEventListener('submit',function(e){e.preventDefault();arpc('raagu_admin_save_student',{p_email:$('aEmail').value,p_name:$('aName').value,p_id:$('aId').value,p_active:true,p_role:$('aRole').value},'އިތުރުކުރެވިއްޖެ.').then(function(ok){if(ok)e.target.reset()})});
 $('aPwForm').addEventListener('submit',function(e){e.preventDefault();arpc('raagu_admin_set_password',{p_new:$('aPw').value},'ޕާސްވޯޑު ބަދަލުކުރެވިއްޖެ.').then(function(ok){if(ok)$('aPw').value=''})});
-function lock(){applyHidden([]);openRaagu(null,false);document.body.classList.remove('app');delete document.body.dataset.view;VIEWS.forEach(function(id){var x=document.getElementById(id);if(x)x.classList.remove('vhide')});$('admin').hidden=true;$('navAdmin').hidden=true;$('fac').hidden=true;$('navFac').hidden=true;$('fList').textContent='';tok=null;store(null);document.body.classList.add('locked');$('gateEmail').value='';$('gateId').value='';window.scrollTo(0,0)}
+function lock(){applyHidden([]);openRaagu(null,false);document.body.classList.remove('app');delete document.body.dataset.view;VIEWS.forEach(function(id){var x=document.getElementById(id);if(x)x.classList.remove('vhide')});$('admin').hidden=true;$('navAdmin').hidden=true;$('fac').hidden=true;$('navFac').hidden=true;$('viewAs').hidden=true;setAs(null);$('fList').textContent='';tok=null;store(null);document.body.classList.add('locked');$('gateEmail').value='';$('gateId').value='';window.scrollTo(0,0)}
 $('gateForm').addEventListener('submit',function(e){e.preventDefault();var btn=$('gateBtn'),msg=$('gateMsg'),em=$('gateEmail').value.trim(),id=$('gateId').value.trim();
  if(!em||!id){msg.textContent='އީމެއިލް އެޑްރެހާއި އައިޑީ ކާޑު ނަންބަރު ޖައްސަވާ.';return}
  btn.disabled=true;msg.textContent='';
@@ -444,7 +448,8 @@ $('gateForm').addEventListener('submit',function(e){e.preventDefault();var btn=$
   if(d&&d.ok){enter(d,d.token)}else if(d&&d.locked){msg.textContent='ގިނަ ފަހަރު ގޯސްކޮށް ޖެއްސެވުމުގެ ސަބަބުން 15 މިނެޓަށް ހުއްޓުވިފައި.'}else{msg.textContent='އީމެއިލް އެޑްރެސް ނުވަތަ އައިޑީ ކާޑު ނަންބަރު ރަނގަޅެއް ނޫން.'}})
  .catch(function(){btn.disabled=false;msg.textContent='ގުޅުމުގައި މައްސަލައެއް ދިމާވެއްޖެ. އަލުން މަސައްކަތްކުރައްވާ.'})});
 $('logoutBtn').addEventListener('click',function(){var t=tok;lock();if(t)rpc('raagu_logout',{p_token:t}).catch(function(){})});
-var s0=stored();if(s0)rpc('raagu_profile',{p_token:s0}).then(function(d){if(d&&d.ok)enter(d,s0);else store(null)}).catch(function(){});
+$('viewAs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!tok)return;var v=b.dataset.as||null,t=tok;rpc('raagu_profile',{p_token:t,p_as:v}).then(function(d){if(d&&d.ok){setAs(v);enter(d,t,'profile')}}).catch(function(){})});
+var s0=stored();if(s0)rpc('raagu_profile',{p_token:s0,p_as:viewAs}).then(function(d){if(d&&d.ok)enter(d,s0);else store(null)}).catch(function(){});
 })();
 </script>
 </body></html>
