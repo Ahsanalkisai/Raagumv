@@ -11,7 +11,16 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-</style></head><body>
+</style></head><body class="locked">
+<div id="gate"><form id="gateForm" class="gbox" novalidate>
+<p class="gk">ޤުރްއާން ތިލާވަތުގެ ޢަމަލީ ވޯކްޝޮޕް</p>
+<h1>ރާގު ނަކަލުކުރުން</h1>
+<p class="gl">ވެބްސައިޓަށް ވަދެވޭނީ ވޯކްޝޮޕަށް ރަޖިސްޓްރީވި އީމެއިލް އެޑްރެހުންނެވެ.</p>
+<label for="gateEmail">އީމެއިލް އެޑްރެސް</label>
+<input id="gateEmail" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com" required>
+<button id="gateBtn" type="submit">ވަންނަވާ</button>
+<p id="gateMsg" role="alert"></p>
+</form></div>
 <style>
 .top{position:sticky;top:0;z-index:5;background:rgba(8,24,62,.96);color:#fff;border-bottom:1px solid #1F4FA8}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:60px}
@@ -20,7 +29,7 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 .top nav a{text-decoration:none;white-space:nowrap;padding:2px 14px;border-radius:99px;font-size:15px;color:#DCE8FA}
 .top nav a:hover{background:var(--navy2);color:#fff}
 </style>
-<header class="top"><div class="wrap"><a class="brand" href="#home">ރާގު ނަކަލުކުރުން</a><button class="burger" id="burger" type="button" aria-label="މެނޫ" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><nav id="menu" aria-label="ބައިތައް"><a href="#steps">ފިޔަވަޅުތައް</a><a href="#fatihah">ފާތިޙާ</a><a href="#alafasy">މިޝާރީ</a><a href="#maher">މާހިރު</a><a href="#ghamdi">ސަޢުދު</a><a href="#evolution">މިޝާރީގެ ބަދަލު</a><a href="#kandari">ފަހުދު</a><a href="#compare">އަޅާކިޔުން</a><a href="#practice">ފަރިތަކުރުން</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="#home">ރާގު ނަކަލުކުރުން</a><button class="burger" id="burger" type="button" aria-label="މެނޫ" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><nav id="menu" aria-label="ބައިތައް"><a href="#profile">ޕްރޮފައިލް</a><a href="#steps">ފިޔަވަޅުތައް</a><a href="#fatihah">ފާތިޙާ</a><a href="#alafasy">މިޝާރީ</a><a href="#maher">މާހިރު</a><a href="#ghamdi">ސަޢުދު</a><a href="#evolution">މިޝާރީގެ ބަދަލު</a><a href="#kandari">ފަހުދު</a><a href="#compare">އަޅާކިޔުން</a><a href="#practice">ފަރިތަކުރުން</a></nav></div></header>
 <style>
 .hero{background:radial-gradient(900px 500px at 0% 0%,rgba(56,132,255,.55),transparent 60%),radial-gradient(700px 420px at 100% 100%,rgba(255,200,87,.16),transparent 60%),linear-gradient(135deg,#07173B 0%,#0D2E78 55%,#1650C0 100%);color:#fff;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;opacity:.04;background:repeating-conic-gradient(from 45deg at 50% 50%,var(--gold) 0 25%,transparent 0 50%) 0 0/56px 56px;mask-image:linear-gradient(to left,transparent 30%,#000)}
@@ -44,6 +53,14 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line);gap:1px}
 .feat div{background:#fff;padding:16px}.feat h3{font-size:18px;color:var(--teal)}.feat p{font-size:15px;line-height:1.9}
 </style>
+<section class="sec" id="profile"><div class="wrap"><div class="pcard">
+<div class="phead"><div><p class="eye">ޕްރޮފައިލް</p><h2 id="pName"></h2><p class="pmail" id="pEmail" dir="ltr"></p></div><button type="button" class="lo" id="logoutBtn">ލޮގްއައުޓް</button></div>
+<div class="pprog"><div class="bar"><i id="pBar"></i></div><span id="pCount"></span></div>
+<h3>ކުރަންޖެހޭ މަސައްކަތްތައް</h3>
+<ul class="tlist" id="pTasks"></ul>
+<p class="muted" id="pEmpty" hidden>އަދި މަސައްކަތެއް ހަމަޖައްސާފައެއް ނެތް.</p>
+<p class="muted" id="pErr" role="alert"></p>
+</div></div></section>
 <section class="sec" id="steps"><div class="wrap"><h2>ރާގެއް ނަކަލުކުރާނެ ފަސް ފިޔަވަޅު</h2><p class="lead">ކޮންމެ ރާގެއްވެސް ދަސްކުރާނީ މި ތަރުތީބުން</p><div class="flow"><div><h3>އަޑުއެހުން</h3><p>ނުކިޔަވައި، ސަމާލުކަމާއެކު އަޑުއެހުން</p></div><div><h3>ދެނެގަތުން</h3><p>ރާގުގައި ހުރި ކަންކަން ފާހަގަކުރުން</p></div><div><h3>ތަކުރާރުކުރުން</h3><p>ރެކޯޑިންގއާ އެކު، ބައިބަޔަށް ކިޔެވުން</p></div><div><h3>ފަރިތަކުރުން</h3><p>ރެކޯޑިންގ ނުލައި ކިޔެވުން</p></div><div><h3>އަމިއްލައަށް ކިޔެވުން</h3><p>މުޅި ސޫރަތް ގުޅުވައިގެން ކިޔެވުން</p></div></div>
 <h2 style="margin-top:48px">އަޑުއަހާއިރު ބަލާނެ ފަސް ކަމެއް</h2><p class="lead">ރާގެއް އުފެދެނީ މި ފަސް ކަމުން</p><div class="feat"><div><h3>ދުވެލި</h3><p>ހަލުވިތޯ، މެދުމިންތޯ، މަޑުތޯ؟</p></div><div><h3>ކަލިމަތައް ގުޅުވާގޮތް</h3><p>އެއް ނޭވާއިން ކިޔަވަނީ ކިހާ ބައެއް؟</p></div><div><h3>އަޑުގެ ހަރަކާތް</h3><p>އަޑު މައްޗަށާއި ތިރިއަށް ދަނީ ކޮން ތަނެއްގައި؟</p></div><div><h3>ނޭވާ</h3><p>ނޭވާ ނަގަނީ ކޮން ތަނަކުން؟</p></div><div><h3>އާޔަތް ނިންމާގޮތް</h3><p>ފަހު ކަލިމަ ދަމަނީ ކިހާ ވަރަކަށް؟</p></div></div></div></section>
 <style>
@@ -162,5 +179,57 @@ b.addEventListener('click',function(e){e.stopPropagation();set(!m.classList.cont
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('click',function(e){if(!m.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+</script>
+<style>
+/* login gate + profile */
+body.locked>*:not(#gate){display:none!important}
+body:not(.locked) #gate{display:none}
+#gate{min-height:100%;position:fixed;inset:0;overflow:auto;display:grid;place-items:center;padding:20px;background:radial-gradient(700px 380px at 100% 0%,rgba(59,130,246,.18),transparent 65%),radial-gradient(520px 320px at 0% 100%,rgba(255,200,87,.2),transparent 65%),var(--paper)}
+.gbox{width:min(100%,420px);background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 24px;box-shadow:0 18px 44px rgba(16,45,110,.14);display:grid;gap:10px}
+.gbox .gk{color:var(--teal);font-size:14px}.gbox h1{font-size:30px;color:var(--navy);line-height:1.6}.gbox .gl{color:var(--mute);font-size:15px;margin-bottom:6px}
+.gbox label{font-size:15px;color:var(--ink)}
+.gbox input{font:16px system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;width:100%;text-align:left}
+.gbox input:focus{outline:none;border-color:#3B82F6;box-shadow:0 0 0 4px rgba(59,130,246,.15)}
+.gbox button{font:inherit;font-weight:700;font-size:18px;color:#fff;border:0;border-radius:12px;padding:8px 14px;cursor:pointer;background:linear-gradient(135deg,#3B82F6,#1746A2)}
+.gbox button[disabled]{opacity:.6;cursor:wait}
+#gateMsg{min-height:1.6em;color:#B42318;font-size:15px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 22px rgba(16,45,110,.08);display:grid;gap:14px}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.phead .eye{color:var(--teal);font-size:14px}.pmail{color:var(--mute);font:15px system-ui,sans-serif;text-align:right}
+.lo{font:inherit;font-size:15px;background:#fff;color:var(--teal);border:1px solid var(--line);border-radius:99px;padding:2px 18px;cursor:pointer}
+.pprog{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--mute)}
+.bar{flex:1;height:10px;border-radius:9px;background:var(--sand);overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#3B82F6,#1746A2);transition:width .3s}
+.pcard h3{font-size:20px;color:var(--navy)}
+.tlist{list-style:none;padding:0;display:grid;gap:10px}
+.tlist label{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;background:var(--paper)}
+.tlist input{width:24px;height:24px;margin-top:8px;accent-color:#1D5FD1}
+.tlist b{display:block;font-size:18px;color:var(--ink)}.tlist small{display:block;color:var(--mute);font-size:15px}
+.tlist .done{background:#EEF6FF;border-color:#BFD8FF}.tlist .done b{text-decoration:line-through;color:var(--mute)}
+</style>
+<script>
+(function(){
+var URL_='https://twfwiggurphdpflzsnrp.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR3ZndpZ2d1cnBoZHBmbHpzbnJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNzkzMDksImV4cCI6MjExMTk1NTMwOX0.hs5JDEI48uzfN_jioRqznZLT973nDnwmNXHn-KUMrp0';
+var $=function(i){return document.getElementById(i)},me=null;
+function rpc(fn,args){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(args)}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
+function store(v){try{if(v)localStorage.setItem('raagu_email',v);else localStorage.removeItem('raagu_email')}catch(e){}}
+function stored(){try{return localStorage.getItem('raagu_email')}catch(e){return null}}
+function render(d){me=d.email;$('pName').textContent=d.name||d.email;$('pEmail').textContent=d.email;
+ var ul=$('pTasks');ul.textContent='';var n=0;
+ d.tasks.forEach(function(t){var li=document.createElement('li'),lb=document.createElement('label'),cb=document.createElement('input'),tx=document.createElement('span'),b=document.createElement('b');
+  cb.type='checkbox';cb.checked=!!t.done;cb.id='task-'+t.id;if(t.done){n++;lb.className='done'}
+  b.textContent=t.title;tx.appendChild(b);if(t.details){var sm=document.createElement('small');sm.textContent=t.details;tx.appendChild(sm)}
+  cb.addEventListener('change',function(){cb.disabled=true;$('pErr').textContent='';rpc('raagu_set_task',{p_email:me,p_task_id:t.id,p_done:cb.checked}).then(function(r){if(r&&r.ok)render(r);else throw 0}).catch(function(){cb.checked=!cb.checked;cb.disabled=false;$('pErr').textContent='ބަދަލު ސޭވެއް ނުކުރެވުނު. އަލުން މަސައްކަތްކުރައްވާ.'})});
+  lb.appendChild(cb);lb.appendChild(tx);li.appendChild(lb);ul.appendChild(li)});
+ $('pEmpty').hidden=d.tasks.length>0;
+ $('pCount').textContent=d.tasks.length?(n+' / '+d.tasks.length):'';
+ $('pBar').style.width=d.tasks.length?(100*n/d.tasks.length)+'%':'0'}
+function enter(d){store(d.email);render(d);document.body.classList.remove('locked')}
+function login(email,quiet){var btn=$('gateBtn'),msg=$('gateMsg');btn.disabled=true;if(!quiet)msg.textContent='';
+ return rpc('raagu_profile',{p_email:email}).then(function(d){btn.disabled=false;if(d&&d.ok){enter(d)}else{store(null);if(!quiet)msg.textContent='މި އީމެއިލް އެޑްރެސް ރަޖިސްޓްރީވެފައެއް ނެތް.'}})
+ .catch(function(){btn.disabled=false;if(!quiet)msg.textContent='ގުޅުމުގައި މައްސަލައެއް ދިމާވެއްޖެ. އަލުން މަސައްކަތްކުރައްވާ.'})}
+$('gateForm').addEventListener('submit',function(e){e.preventDefault();var v=$('gateEmail').value.trim();if(!v){$('gateMsg').textContent='އީމެއިލް އެޑްރެސް ޖައްސަވާ.';return}login(v,false)});
+$('logoutBtn').addEventListener('click',function(){store(null);me=null;document.body.classList.add('locked');$('gateEmail').value='';window.scrollTo(0,0)});
+var s0=stored();if(s0)login(s0,true);
+})();
 </script>
 </body></html>
