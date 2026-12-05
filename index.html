@@ -285,6 +285,7 @@ body.app .vhide{display:none!important}
 body.app:not([data-view="home"]) #backbar{display:flex}
 #backBtn{width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);font:700 22px/1 system-ui,sans-serif;cursor:pointer}
 #viewTitle{font-size:19px;color:var(--navy)}
+body.locked #burger,body.locked #menu{display:none!important}
 #rtabs{display:flex;gap:8px;flex:1}#rtabs[hidden]{display:none}#rtabs button{flex:1;max-width:190px;font:inherit;font-size:18px;font-weight:700;background:#fff;color:var(--navy);border:1.5px solid var(--line);border-radius:12px;padding:4px 10px;cursor:pointer}#rtabs button.on{background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold);border-color:var(--navy)}#rtabs button[hidden]{display:none}
 .rpanel.tt .rec,.rpanel.tt .rmore{display:none}.rpanel:not(.tt) .rtask{display:none}.rpanel.tt .rtask{margin-top:22px}.rmore>summary{display:none}
 body.app[data-view="home"] footer,body.app[data-view="home"] .hero p.lead,body.app[data-view="home"] .rchint{display:none}
