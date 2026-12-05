@@ -34,7 +34,7 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 .top nav a:hover{background:var(--navy2);color:#fff}
 </style>
 <header class="top"><div class="wrap"><a class="brand" href="#home">ރާގަށް ކިޔެވުން</a><button type="button" class="lbtn pub" id="loginBtn" style="margin-inline-start:auto">ލޮގިން</button><a class="uchip lk" href="#profile" id="userChip"></a><button class="burger" id="burger" type="button" aria-label="މެނޫ" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><nav id="menu" aria-label="ބައިތައް"><a class="pub" href="#preview">ތިން ރާގު އަޑުއެހުން</a><a class="pub" href="#workshop">ވޯކްޝޮޕުގެ މަޢުލޫމާތު</a><a class="lk" href="#profile">ޕްރޮފައިލް</a><a href="#fac" id="navFac" hidden>ދަރިވަރުންގެ ޕްރޮގްރެސް</a><a href="#admin" id="navAdmin" hidden>އެޑްމިން</a><a class="lk" href="#steps">ފިޔަވަޅުތައް</a><a class="lk" href="#fatihah">ފާތިޙާ</a><a class="lk" href="#home">ތިން ރާގު</a><a class="lk" href="#kandari">ފަހުދު</a><a class="lk" href="#compare">އަޅާކިޔުން</a><a class="lk" href="#practice">ފަރިތަކުރުން</a></nav></div></header>
-<div id="backbar"><button type="button" id="backBtn" aria-label="ފަހަތަށް">→</button><b id="viewTitle"></b></div>
+<div id="backbar"><button type="button" id="backBtn" aria-label="ފަހަތަށް">→</button><b id="viewTitle"></b><div id="rtabs" hidden><button type="button" data-t="info"></button><button type="button" data-t="tasks">މަސައްކަތް</button></div></div>
 <style>
 .hero{background:radial-gradient(900px 500px at 0% 0%,rgba(56,132,255,.55),transparent 60%),radial-gradient(700px 420px at 100% 100%,rgba(255,200,87,.16),transparent 60%),linear-gradient(135deg,#07173B 0%,#0D2E78 55%,#1650C0 100%);color:#fff;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;opacity:.04;background:repeating-conic-gradient(from 45deg at 50% 50%,var(--gold) 0 25%,transparent 0 50%) 0 0/56px 56px;mask-image:linear-gradient(to left,transparent 30%,#000)}
@@ -285,6 +285,8 @@ body.app .vhide{display:none!important}
 body.app:not([data-view="home"]) #backbar{display:flex}
 #backBtn{width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);font:700 22px/1 system-ui,sans-serif;cursor:pointer}
 #viewTitle{font-size:19px;color:var(--navy)}
+#rtabs{display:flex;gap:8px;flex:1}#rtabs[hidden]{display:none}#rtabs button{flex:1;max-width:190px;font:inherit;font-size:18px;font-weight:700;background:#fff;color:var(--navy);border:1.5px solid var(--line);border-radius:12px;padding:4px 10px;cursor:pointer}#rtabs button.on{background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold);border-color:var(--navy)}#rtabs button[hidden]{display:none}
+.rpanel.tt .rec,.rpanel.tt .rmore{display:none}.rpanel:not(.tt) .rtask{display:none}.rpanel.tt .rtask{margin-top:22px}.rmore>summary{display:none}
 body.app[data-view="home"] footer,body.app[data-view="home"] .hero p.lead,body.app[data-view="home"] .rchint{display:none}
 body.app[data-view="home"] .hero{min-height:calc(100dvh - 61px);display:grid}
 body.app[data-view="home"] .hero .wrap{width:100%;padding-top:16px;padding-bottom:16px;display:grid;align-content:center}
@@ -387,7 +389,9 @@ function show(v){var e=document.getElementById(v);if(!e||e.hidden)v='home';
  if(v.indexOf('panel-')===0){var cd=document.querySelector('.rc a[data-k="'+v.slice(6)+'"]');if(cd&&cd.hidden)v='home'}
  VIEWS.forEach(function(id){var x=document.getElementById(id);if(x){x.classList.toggle('vhide',id!==v);if(x.classList.contains('rpanel'))x.classList.toggle('open',id===v)}});
  document.querySelectorAll('.rc a').forEach(function(b){b.setAttribute('aria-expanded','false')});
- document.body.dataset.view=v;$('viewTitle').textContent=VT[v]||'';window.scrollTo(0,0)}
+ document.body.dataset.view=v;var ip=v.indexOf('panel-')===0;$('viewTitle').textContent=ip?'':(VT[v]||'');$('rtabs').hidden=!ip;if(ip){$('rtabs').firstChild.textContent=VT[v];var rt=document.querySelector('#'+v+' .rtask');$('rtabs').lastChild.hidden=!rt||rt.hidden;rtab('info')}window.scrollTo(0,0)}
+function rtab(t){var p=document.getElementById(document.body.dataset.view);if(!p||!p.classList.contains('rpanel'))return;p.classList.toggle('tt',t==='tasks');[].forEach.call($('rtabs').children,function(b){b.classList.toggle('on',b.dataset.t===t)});var d=p.querySelector('.rmore');if(d)d.open=true;if(t==='tasks')p.querySelectorAll('audio,video').forEach(function(m){try{m.pause()}catch(e){}});window.scrollTo(0,0)}
+$('rtabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)rtab(b.dataset.t)});
 $('backBtn').addEventListener('click',function(){show('home')});
 document.querySelectorAll('.rpanel').forEach(function(p){var rec=p.querySelector('.rec'),rt=p.querySelector('.rtask'),dt=document.createElement('details'),sm=document.createElement('summary');dt.className='rmore';sm.textContent='ރާގު ދަސްކުރާނެ ގޮތުގެ ތަފްޞީލު';dt.appendChild(sm);
  [].slice.call(rec.children).forEach(function(c){if(!c.classList.contains('rh'))dt.appendChild(c)});
