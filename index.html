@@ -1,6 +1,7 @@
-<!DOCTYPE html><html lang="dv" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ޤާރީންގެ ރާގު ނަކަލުކުރުން</title>
+<!DOCTYPE html><html lang="dv" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ޤާރީންގެ ރާގަށް ކިޔެވުން</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Noto+Sans+Thaana:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Faruma";src:url("fonts/Faruma.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"MV Aaamu FK";src:url("fonts/MVAammuFK-Bold.woff") format("woff"),url("fonts/MVAammuFK-Bold.ttf") format("truetype");font-weight:100 900;font-display:swap}
 :root{ /* layout: sticky nav, hero, then one long column; each reciter is a navy band followed by a five-step rail */
 --navy:#0A1F4D;--navy2:#143A8C;--paper:#F7FAFF;--sand:#EAF2FF;--teal:#1D5FD1;--gold:#FFC857;--ink:#101B33;--mute:#56657F;--line:#D6E3F8;
@@ -11,7 +12,18 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-</style></head><body>
+</style></head><body class="locked">
+<div id="gate"><form id="gateForm" class="gbox" novalidate>
+<button type="button" class="gx" id="gateClose" aria-label="ލޮގިން ފޮތި ލައްޕާ">×</button>
+<p class="gk">ޤުރްއާން ތިލާވަތުގެ ޢަމަލީ ވޯކްޝޮޕް</p>
+<h1>ރާގަށް ކިޔެވުން</h1>
+<label for="gateEmail">ޔޫޒަރނޭމް <small>(އީމެއިލް ނުވަތަ ނަން)</small></label>
+<input id="gateEmail" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" dir="auto" required>
+<label for="gateId">ޕާސްވޯޑު</label>
+<input id="gateId" type="password" autocomplete="current-password" autocapitalize="characters" dir="ltr" placeholder="A000000" required>
+<button id="gateBtn" type="submit">ލޮގިން</button>
+<p id="gateMsg" role="alert"></p>
+</form></div>
 <style>
 .top{position:sticky;top:0;z-index:5;background:rgba(8,24,62,.96);color:#fff;border-bottom:1px solid #1F4FA8}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:60px}
@@ -20,7 +32,8 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 .top nav a{text-decoration:none;white-space:nowrap;padding:2px 14px;border-radius:99px;font-size:15px;color:#DCE8FA}
 .top nav a:hover{background:var(--navy2);color:#fff}
 </style>
-<header class="top"><div class="wrap"><a class="brand" href="#home">ރާގު ނަކަލުކުރުން</a><button class="burger" id="burger" type="button" aria-label="މެނޫ" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><nav id="menu" aria-label="ބައިތައް"><a href="#steps">ފިޔަވަޅުތައް</a><a href="#fatihah">ފާތިޙާ</a><a href="#alafasy">މިޝާރީ</a><a href="#maher">މާހިރު</a><a href="#ghamdi">ސަޢުދު</a><a href="#evolution">މިޝާރީގެ ބަދަލު</a><a href="#kandari">ފަހުދު</a><a href="#compare">އަޅާކިޔުން</a><a href="#practice">ފަރިތަކުރުން</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="#home">ރާގަށް ކިޔެވުން</a><button type="button" class="lbtn pub" id="loginBtn" style="margin-inline-start:auto">ލޮގިން</button><a class="uchip lk" href="#profile" id="userChip"></a><button class="burger" id="burger" type="button" aria-label="މެނޫ" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><nav id="menu" aria-label="ބައިތައް"><a class="pub" href="#preview">ތިން ރާގު އަޑުއެހުން</a><a class="pub" href="#workshop">ވޯކްޝޮޕުގެ މަޢުލޫމާތު</a><a class="lk" href="#profile">ޕްރޮފައިލް</a><a href="#fac" id="navFac" hidden>ދަރިވަރުންގެ ޕްރޮގްރެސް</a><a href="#admin" id="navAdmin" hidden>އެޑްމިން</a><a class="lk" href="#steps">ފިޔަވަޅުތައް</a><a class="lk" href="#fatihah">ފާތިޙާ</a><a class="lk" href="#home">ތިން ރާގު</a><a class="lk" href="#kandari">ފަހުދު</a><a class="lk" href="#compare">އަޅާކިޔުން</a><a class="lk" href="#practice">ފަރިތަކުރުން</a></nav></div></header>
+<div id="backbar"><button type="button" id="backBtn" aria-label="ފަހަތަށް">→</button><b id="viewTitle"></b><div id="rtabs" hidden><button type="button" data-t="info"></button><button type="button" data-t="tasks">މަސައްކަތް</button></div></div>
 <style>
 .hero{background:radial-gradient(900px 500px at 0% 0%,rgba(56,132,255,.55),transparent 60%),radial-gradient(700px 420px at 100% 100%,rgba(255,200,87,.16),transparent 60%),linear-gradient(135deg,#07173B 0%,#0D2E78 55%,#1650C0 100%);color:#fff;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;opacity:.04;background:repeating-conic-gradient(from 45deg at 50% 50%,var(--gold) 0 25%,transparent 0 50%) 0 0/56px 56px;mask-image:linear-gradient(to left,transparent 30%,#000)}
@@ -32,7 +45,7 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 .rc a:hover{transform:translateY(-3px);border-color:var(--gold)}
 .rc b{display:block;font:400 clamp(22px,2.6vw,30px)/1.9 var(--ar);color:var(--gold)}.rc span{font-size:15px;color:#DCE8FA}
 </style>
-<section class="hero" id="home"><div class="wrap"><p class="eye">ޤުރްއާން ތިލާވަތުގެ ޢަމަލީ ވޯކްޝޮޕް · އިލްމް އިންސްޓިޓިއުޓް، މާލެ ކެމްޕަސް</p><h1>މަޝްހޫރު ޤާރީންގެ ރާގު ނަކަލުކުރުން</h1><p class="lead">ސޫރަތުލްފާތިޙާ ބޭނުންކޮށްގެން، ތިން ޤާރީންގެ ރާގު އަޑުއަހައި، ދެނެގަނެ، އެ ރާގަށް ކިޔަވަން ދަސްކުރުން</p><div class="rc"><a href="#alafasy"><b>مشاري راشد العفاسي</b><span>ރާގު 1 · މިޝާރީ ރާޝިދު އަލްޢަފާސީ</span></a><a href="#maher"><b>ماهر المعيقلي</b><span>ރާގު 2 · މާހިރު އަލްމުޢައިޤިލީ</span></a><a href="#ghamdi"><b>سعد الغامدي</b><span>ރާގު 3 · ސަޢުދު އަލްޣާމިދީ</span></a></div></div></section>
+<section class="hero" id="home"><div class="wrap"><h1>މަޝްހޫރު ޤާރީންގެ ރާގަށް ކިޔެވުން</h1><p class="eye">ޤުރްއާން ތިލާވަތުގެ ޢަމަލީ ވޯކްޝޮޕް · އިލްމް އިންސްޓިޓިއުޓް، މާލެ ކެމްޕަސް</p><p class="lead">ތިން ޤާރީންގެ ރާގު އަޑުއަހައި، ދެނެގަނެ، އެ ރާގަށް ކިޔަވަން ދަސްކުރުން</p><div class="rc"><a href="#alafasy" data-k="alafasy" aria-expanded="false"><b>ރާގު 1</b><span>މިޝާރީ ރާޝިދު އަލްޢަފާސީ</span><i>مشاري راشد العفاسي</i></a><a href="#maher" data-k="maher" aria-expanded="false"><b>ރާގު 2</b><span>މާހިރު އަލްމުޢައިޤިލީ</span><i>ماهر المعيقلي</i></a><a href="#ghamdi" data-k="ghamdi" aria-expanded="false"><b>ރާގު 3</b><span>ސަޢުދު އަލްޣާމިދީ</span><i>سعد الغامدي</i></a></div><p class="rcnote pub">ދަރިވަރުން ބޭނުންވާ އެހެން ރާގުތައްވެސް ދަސްކޮށްދެވޭނެ</p></div></section>
 <style>
 .sec{padding:56px 0}.sec.alt{background:var(--sand)}
 .sec h2{font-size:clamp(24px,3.4vw,36px);color:var(--navy)}.sec .lead{color:var(--mute);margin-bottom:22px}
@@ -44,7 +57,93 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line);gap:1px}
 .feat div{background:#fff;padding:16px}.feat h3{font-size:18px;color:var(--teal)}.feat p{font-size:15px;line-height:1.9}
 </style>
-<section class="sec" id="steps"><div class="wrap"><h2>ރާގެއް ނަކަލުކުރާނެ ފަސް ފިޔަވަޅު</h2><p class="lead">ކޮންމެ ރާގެއްވެސް ދަސްކުރާނީ މި ތަރުތީބުން</p><div class="flow"><div><h3>އަޑުއެހުން</h3><p>ނުކިޔަވައި، ސަމާލުކަމާއެކު އަޑުއެހުން</p></div><div><h3>ދެނެގަތުން</h3><p>ރާގުގައި ހުރި ކަންކަން ފާހަގަކުރުން</p></div><div><h3>ތަކުރާރުކުރުން</h3><p>ރެކޯޑިންގއާ އެކު، ބައިބަޔަށް ކިޔެވުން</p></div><div><h3>ފަރިތަކުރުން</h3><p>ރެކޯޑިންގ ނުލައި ކިޔެވުން</p></div><div><h3>އަމިއްލައަށް ކިޔެވުން</h3><p>މުޅި ސޫރަތް ގުޅުވައިގެން ކިޔެވުން</p></div></div>
+<style>
+.pvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.pv{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 8px 22px rgba(16,45,110,.08);display:grid;gap:4px;align-content:start;scroll-margin-top:80px}
+.pvk{color:var(--teal);font-weight:700;font-size:15px}.pv h3{font-size:22px;color:var(--navy)}.pva{font:400 22px/1.9 var(--ar);color:var(--teal)}
+.pvb,.wi span{font-family:Faruma,"MV Faseyha","Noto Sans Thaana",sans-serif;font-weight:400}
+.pvb{font-size:17px;line-height:2.1;color:var(--ink)}.pvl{font-size:14px;color:var(--mute);margin-top:8px}.pv .au audio{width:100%}
+.winfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.wi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}.wi small{display:block;color:var(--teal);font-weight:700;font-size:14px}.wi b{display:block;font-size:19px;color:var(--navy);line-height:1.9}.wi span{display:block;font-size:15px;color:var(--mute)}
+.wi.hot{background:linear-gradient(135deg,#0D2E78,#1650C0);border-color:#0D2E78}.wi.hot small{color:var(--gold)}.wi.hot a{display:block;font:700 28px/1.6 system-ui,sans-serif;color:#fff;text-decoration:none;direction:ltr;text-align:right}.wi.hot span{color:#DCE8FA}
+</style>
+<section class="sec pub" id="preview"><div class="wrap"><h2>ތިން ރާގު އަޑުއައްސަވާލައްވާ</h2><div class="pvs"><article class="pv" id="pre-alafasy"><p class="pvk">ރާގު 1</p><h3>މިޝާރީ ރާޝިދު އަލްޢަފާސީ</h3><p class="pva">مشاري راشد العفاسي</p><p class="pvb">ކުވައިތުގެ ޤާރީއެއް އަދި އިމާމެއް. އުފަންވީ 1976 ގައި ކުވައިތުގައި. މަދީނާގެ އިސްލާމީ ޔުނިވަރސިޓީގެ ޤުރްއާނުގެ ކުއްލިއްޔާގައި ދިހަ ޤިރާއަތާއި ތަފްސީރު ކިޔަވާފައިވެއެވެ.</p><p class="pvl">ސޫރަތުލްފާތިޙާ އަޑުއައްސަވާލައްވާ</p><div class="au"><audio controls preload="none"><source src="https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/1.mp3" type="audio/mpeg"></audio><a class="alt dark" href="https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/1.mp3" target="_blank" rel="noopener">އޯޑިއޯ ލިންކު</a></div></article><article class="pv" id="pre-maher"><p class="pvk">ރާގު 2</p><h3>މާހިރު އަލްމުޢައިޤިލީ</h3><p class="pva">ماهر المعيقلي</p><p class="pvb">ސަޢޫދީ ޢަރަބިއްޔާގެ ޤާރީއެއް. އުފަންވީ 1969 ގައި މަދީނާގައި. 2007 އިން ފެށިގެން މައްކާގެ މަސްޖިދުލްޙަރާމުގެ އިމާމެއް އަދި ޚަޠީބެއް.</p><p class="pvl">ސޫރަތުލްފާތިޙާ އަޑުއައްސަވާލައްވާ</p><div class="au"><audio controls preload="none"><source src="https://server12.mp3quran.net/maher/001.mp3" type="audio/mpeg"><source src="https://download.quranicaudio.com/quran/maher_almu3aiqly/year1440//001.mp3" type="audio/mpeg"><source src="https://download.quranicaudio.com/quran/maher_almu3aiqly/year1440/001.mp3" type="audio/mpeg"></audio><a class="alt dark" href="https://server12.mp3quran.net/maher/001.mp3" target="_blank" rel="noopener">އޯޑިއޯ ލިންކު</a></div></article><article class="pv" id="pre-ghamdi"><p class="pvk">ރާގު 3</p><h3>ސަޢުދު އަލްޣާމިދީ</h3><p class="pva">سعد الغامدي</p><p class="pvb">ސަޢޫދީ ޢަރަބިއްޔާގެ ޤާރީއެއް އަދި އިމާމެއް. އުފަންވީ 1967 ގައި ދައްމާމުގައި. 2009 ގެ ރަމަޟާން މަހު މަސްޖިދުއްނަބަވީގައި ތަރާވީޙް ނަމާދުގެ އިމާމުކަން ކޮށްފައިވެއެވެ.</p><p class="pvl">ސޫރަތުލްފާތިޙާ އަޑުއައްސަވާލައްވާ</p><div class="au"><audio controls preload="none"><source src="https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete//001.mp3" type="audio/mpeg"><source src="https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete/001.mp3" type="audio/mpeg"></audio><a class="alt dark" href="https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete//001.mp3" target="_blank" rel="noopener">އޯޑިއޯ ލިންކު</a></div></article></div></div></section>
+<section class="sec pub" id="locknote" style="padding-top:0"><div class="wrap"><div class="locknote"><h2>ރާގުތަކުގެ ތަފްޞީލު</h2><p>ތިން ރާގުގެ ތަފްޞީލާއި، ރެކޯޑިންގތަކާއި، މަސައްކަތްތައް ފެންނާނީ ވޯކްޝޮޕަށް ރަޖިސްޓްރީވި ބައިވެރިން ލޮގިންވުމުންނެވެ.</p><button type="button" class="lbtn" id="loginBtn2">ލޮގިން</button></div></div></section>
+<section class="sec alt pub" id="workshop"><div class="wrap"><h2>ވޯކްޝޮޕުގެ މަޢުލޫމާތު</h2><p class="lead">މަޝްހޫރު 3 ރާގެއް، ތަޖުވީދުގެ ހަމަތަކާއެކު ދަސްކޮށްދެވޭނެ</p><div class="winfo">
+<div class="wi"><small>ތާރީޚު</small><b>6 ޑިސެންބަރު 2026 އިން 15 ޑިސެންބަރު 2026 އަށް</b><span>ޖުމްލަ 8 ގަޑިއިރު</span></div>
+<div class="wi"><small>ފޭސް ޓު ފޭސް ކްލާސް</small><b>އިލްމް އިންސްޓިޓިއުޓް، މާލެ ކެމްޕަސް</b><span>މާފަންނު މަދަރުސާގެ 2 ވަނަ ފަންގިފިލާ</span></div>
+<div class="wi"><small>އޮންލައިން ކްލާސް</small><b>Google Meet މެދުވެރިކޮށް</b><span>އޮންލައިން ކްލާސްތައް ކުރިއަށްދާނީ Google Meet މެދުވެރިކޮށެވެ.</span></div>
+<div class="wi"><small>ސެޓްފިކެޓް</small><b>ވޯކްޝޮޕް ފުރިހަމަކުރުމުން ސެޓްފިކެޓް ދެވޭނެ</b></div>
+<div class="wi hot"><small>ހޮޓްލައިން</small><a href="tel:9572787">9572787</a><span>އިތުރު މަޢުލޫމާތަށް ގުޅުއްވާ ނުވަތަ ވައިބާ ކުރައްވާ</span></div>
+</div></div></section>
+<div class="rpanel" id="panel-alafasy" data-k="alafasy"><section class="rec" id="alafasy">
+<header class="rh"><div><p class="eye">ރާގު 1</p><h2>މިޝާރީ ރާޝިދު އަލްޢަފާސީ</h2><p class="rar">مشاري راشد العفاسي</p></div><div class="au on-dark"><audio controls preload="metadata"><source src="https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/1.mp3" type="audio/mpeg"></audio><a class="alt" href="https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/1.mp3" target="_blank" rel="noopener">އޯޑިއޯ ލިންކު</a></div></header><div class="sts">
+<article class="st"><div class="num">1</div><div class="bd"><h4>އަޑުއެހުން</h4><ul class="pl"><li>ފުރަތަމަ ފަހަރު: ނުކިޔަވައި، ހަމައެކަނި އަޑުއެހުން</li><li>ދެވަނަ ފަހަރު: ލިޔުން ބަލަމުން އަޑުއެހުން</li><li>ތިންވަނަ ފަހަރު: އަޑު ނުނެރެ، ހިތުން އެކުގައި ކިޔެވުން</li></ul></div></article>
+<article class="st"><div class="num">2</div><div class="bd"><h4>ރާގު ދެނެގަތުން</h4><p class="focus"><small>މި ރާގުގައި ޚާއްޞަކޮށް ބަލާނެ ކަންތައް</small>އަޑު މައްޗަށާއި ތިރިއަށް ދާގޮތް</p><ul class="pl"><li>އަޑު އެންމެ މައްޗަށް ދަނީ ކޮން ކަލިމައެއްގައި؟</li><li>އެއް ކަލިމައިން އަނެއް ކަލިމައަށް އަޑު ބަދަލުވަނީ ކިހިނެއް؟</li></ul></div></article>
+<article class="st"><div class="num">3</div><div class="bd"><h4>އެކުގައި ކިޔެވުން: އާޔަތް 1 އިން 4 އަށް</h4><div class="ph"><span>بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ <span class="mk">﴿١﴾</span></span><span>ٱلْحَمْدُ لِلَّهِ</span><span>رَبِّ ٱلْعَـٰلَمِينَ <span class="mk">﴿٢﴾</span></span><span>ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ <span class="mk">﴿٣﴾</span></span><span>مَـٰلِكِ يَوْمِ ٱلدِّينِ <span class="mk">﴿٤﴾</span></span></div><ul class="drill"><li><b>×2</b>އަޑުއެހުން</li><li><b>×3</b>ރެކޯޑިންގއާ އެކު ކިޔެވުން</li><li><b>×2</b>ރެކޯޑިންގ ނުލައި ކިޔެވުން</li></ul></div></article>
+<article class="st"><div class="num">4</div><div class="bd"><h4>އެކުގައި ކިޔެވުން: އާޔަތް 5 އިން 7 އަށް</h4><div class="ph"><span>إِيَّاكَ نَعْبُدُ</span><span>وَإِيَّاكَ نَسْتَعِينُ <span class="mk">﴿٥﴾</span></span><span>ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ <span class="mk">﴿٦﴾</span></span><span>صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ</span><span>غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ</span><span>وَلَا ٱلضَّآلِّينَ <span class="mk">﴿٧﴾</span></span></div><ul class="drill"><li><b>×2</b>އަޑުއެހުން</li><li><b>×3</b>ރެކޯޑިންގއާ އެކު ކިޔެވުން</li><li><b>×2</b>ރެކޯޑިންގ ނުލައި ކިޔެވުން</li></ul></div></article>
+<article class="st"><div class="num">5</div><div class="bd"><h4>އަމިއްލައަށް ކިޔެވުން</h4><ul class="pl"><li>ރެކޯޑިންގ ނުލައި މުޅި ސޫރަތް ކިޔެވުން</li><li>ފޯނުން އަމިއްލަ އަޑު ރެކޯޑުކުރުން</li><li>ޤާރީގެ ރެކޯޑިންގއާ އަޅާކިޔުން</li></ul><div class="chk"><span>ދުވެލި އެއްގޮތްތޯ؟</span><span>އަޑު މައްޗަށާއި ތިރިއަށް ދިޔައީ އެއް ތަންތަނުގައިތޯ؟</span><span>އާޔަތް ނިންމީ އެއްގޮތަކަށްތޯ؟</span></div></div></article>
+</div></section>
+<section class="sec alt" id="evolution"><div class="wrap"><h2>މިޝާރީގެ ތިލާވަތު އަހަރުތަކާއެކު ބަދަލުވެފައިވާ ގޮތް</h2><p class="lead">ސޫރަތުލްފާތިޙާ: އެންމެ ކުރީގެ ރެކޯޑިންގތަކުން ފެށިގެން ފަހުގެ ރެކޯޑިންގތަކާ ހަމައަށް</p><ol class="tl"><li class="ti"><div class="yr"><b>1419 ހ.</b><span>1999 މ.</span></div><div class="tb"><h3>ތަރާވީޙް ނަމާދުގެ ތިލާވަތު: ސޫރަތުލްއަޢުލާ</h3><p class="muted">1419 ގެ ސޫރަތުލްފާތިޙާގެ ރެކޯޑިންގއެއް ނުލިބުނު</p><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/j990cPq695w?rel=0&amp;enablejsapi=1" title="ތަރާވީޙް ނަމާދުގެ ތިލާވަތު: ސޫރަތުލްއަޢުލާ" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="alt dark" href="https://www.youtube.com/watch?v=j990cPq695w" target="_blank" rel="noopener">ވީޑިއޯ ނުފެންނަ ނަމަ YouTube އިން ހުޅުވާ</a></div></li><li class="ti"><div class="yr"><b>1421 ހ.</b><span>2000 މ.</span></div><div class="tb"><h3>ސޫރަތުލްފާތިޙާ</h3><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/v4nDm10UExE?rel=0&amp;enablejsapi=1" title="ސޫރަތުލްފާތިޙާ" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="alt dark" href="https://www.youtube.com/watch?v=v4nDm10UExE" target="_blank" rel="noopener">ވީޑިއޯ ނުފެންނަ ނަމަ YouTube އިން ހުޅުވާ</a></div></li><li class="ti"><div class="yr"><b>1424 ހ.</b></div><div class="tb"><h3>ސޫރަތުލްފާތިޙާ: ފުރަތަމަ މުރައްތަލް މުޞްޙަފު</h3><div class="fr"><video controls preload="none" playsinline src="https://archive.org/download/way2sona_20161026_1757/%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%A7%D8%AA%D8%AD%D8%A9%20%D9%85%D8%B4%D8%A7%D8%B1%D9%89%20%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%89%20%D8%A7%D9%84%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D9%84%201424%D9%87%D9%80%20Surah%20Al-Fatiha.mp4"></video></div><a class="alt dark" href="https://archive.org/details/way2sona_20161026_1757" target="_blank" rel="noopener">ވީޑިއޯ ނުޖެހޭ ނަމަ archive.org އިން ހުޅުވާ</a></div></li><li class="ti"><div class="yr"><b>1426 ހ.</b></div><div class="tb"><h3>ސޫރަތުލްފާތިޙާއާއި ސޫރަތުލްޤަދްރު: އަލްމަސްޖިދުލްކަބީރު</h3><div class="fr"><video controls preload="none" playsinline src="https://archive.org/download/nordarby_20161021_2204/%D8%B3%D9%88%D8%B1%D8%AA%D9%8A%20%D8%A7%D9%84%D9%81%D8%A7%D8%AA%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D9%82%D8%AF%D8%B1%20%D8%A8%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1%20%D8%B9%D8%A7%D9%85%201426%20%D9%87%D9%80%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%8A.mp4"></video></div><a class="alt dark" href="https://archive.org/details/nordarby_20161021_2204" target="_blank" rel="noopener">ވީޑިއޯ ނުޖެހޭ ނަމަ archive.org އިން ހުޅުވާ</a></div></li><li class="ti"><div class="yr"><b>1430 ހ.</b></div><div class="tb"><h3>ސޫރަތުލްފާތިޙާ: ކެލިފޯނިއާ</h3><div class="fr"><video controls preload="none" playsinline src="https://archive.org/download/way2sona_20161026_1757/%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%A7%D8%AA%D8%AD%D8%A9%20%D9%85%D8%B4%D8%A7%D8%B1%D9%89%20%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%89%20%D9%85%D9%86%20%D9%83%D8%A7%D9%84%D9%8A%D9%81%D9%88%D8%B1%D9%86%D9%8A%D8%A7%201430%D9%87%D9%80%20Surah%20Al-Fatiha.mp4"></video></div><a class="alt dark" href="https://archive.org/details/way2sona_20161026_1757" target="_blank" rel="noopener">ވީޑިއޯ ނުޖެހޭ ނަމަ archive.org އިން ހުޅުވާ</a></div></li><li class="ti"><div class="yr"><b>ފަހުގެ</b></div><div class="tb"><h3>ސޫރަތުލްފާތިޙާ: ރަސްމީ ޗެނަލުގައި 2017 ގައި ޝާއިޢުކުރި ވީޑިއޯ</h3><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/pUb9EW770d0?rel=0&amp;enablejsapi=1" title="ސޫރަތުލްފާތިޙާ: ރަސްމީ ޗެނަލުގައި 2017 ގައި ޝާއިޢުކުރި ވީޑިއޯ" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="alt dark" href="https://www.youtube.com/watch?v=pUb9EW770d0" target="_blank" rel="noopener">ވީޑިއޯ ނުފެންނަ ނަމަ YouTube އިން ހުޅުވާ</a></div></li></ol><div class="task"><h3>އަޑުއަހާއިރު ބަލާނެ ކަންކަން</h3><p>ކޮންމެ ރެކޯޑިންގއެއް އޭގެ ކުރީ ރެކޯޑިންގއާ އަޅާކިޔާށެވެ. ދުވެލި، އަޑުގެ ހަރަކާތް، ނޭވާ އަދި އާޔަތް ނިންމާގޮތުން ބަދަލުވެފައިވަނީ ކޮން ކަމެއް؟</p></div></div></section>
+<div class="rtask" data-sec="alafasy" hidden><h3>މި ރާގުގެ މަސައްކަތްތައް</h3><ul class="tlist"></ul></div></div>
+<div class="rpanel" id="panel-maher" data-k="maher"><section class="rec" id="maher">
+<header class="rh"><div><p class="eye">ރާގު 2</p><h2>މާހިރު އަލްމުޢައިޤިލީ</h2><p class="rar">ماهر المعيقلي</p></div><div class="au on-dark"><audio controls preload="metadata"><source src="https://server12.mp3quran.net/maher/001.mp3" type="audio/mpeg"><source src="https://download.quranicaudio.com/quran/maher_almu3aiqly/year1440//001.mp3" type="audio/mpeg"><source src="https://download.quranicaudio.com/quran/maher_almu3aiqly/year1440/001.mp3" type="audio/mpeg"></audio><a class="alt" href="https://server12.mp3quran.net/maher/001.mp3" target="_blank" rel="noopener">އޯޑިއޯ ލިންކު</a></div></header><div class="vid"><div class="vt"><h3>ކުރީގެ ތިލާވަތު: ވީޑިއޯ</h3><p>1427 ހ. ގެ ތަރާވީޙް ނަމާދުގެ ތިލާވަތު</p></div><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/yQJajeTPdBI?rel=0&amp;enablejsapi=1" title="1427 ހ. ގެ ތަރާވީޙް ނަމާދުގެ ތިލާވަތު" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="alt dark" href="https://www.youtube.com/watch?v=yQJajeTPdBI" target="_blank" rel="noopener">ވީޑިއޯ ނުފެންނަ ނަމަ YouTube އިން ހުޅުވާ</a></div>
+<div class="sts">
+<article class="st"><div class="num">1</div><div class="bd"><h4>އަޑުއެހުން</h4><ul class="pl"><li>ފުރަތަމަ ފަހަރު: ނުކިޔަވައި، ހަމައެކަނި އަޑުއެހުން</li><li>ދެވަނަ ފަހަރު: ލިޔުން ބަލަމުން އަޑުއެހުން</li><li>ތިންވަނަ ފަހަރު: އަޑު ނުނެރެ، ހިތުން އެކުގައި ކިޔެވުން</li></ul></div></article>
+<article class="st"><div class="num">2</div><div class="bd"><h4>ރާގު ދެނެގަތުން</h4><p class="focus"><small>މި ރާގުގައި ޚާއްޞަކޮށް ބަލާނެ ކަންތައް</small>ދުވެއްޔާއި ކަލިމަތައް ގުޅުވާގޮތް</p><ul class="pl"><li>ދުވެލި ހަލުވިތޯ، މަޑުތޯ؟</li><li>ކަލިމަތަކުގެ ދެމެދުގައި މަޑުޖެހުމެއް އިވޭތޯ؟</li></ul></div></article>
+<article class="st"><div class="num">3</div><div class="bd"><h4>އެކުގައި ކިޔެވުން: އާޔަތް 1 އިން 4 އަށް</h4><div class="ph"><span>بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ <span class="mk">﴿١﴾</span></span><span>ٱلْحَمْدُ لِلَّهِ</span><span>رَبِّ ٱلْعَـٰلَمِينَ <span class="mk">﴿٢﴾</span></span><span>ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ <span class="mk">﴿٣﴾</span></span><span>مَـٰلِكِ يَوْمِ ٱلدِّينِ <span class="mk">﴿٤﴾</span></span></div><ul class="drill"><li><b>×2</b>އަޑުއެހުން</li><li><b>×3</b>ރެކޯޑިންގއާ އެކު ކިޔެވުން</li><li><b>×2</b>ރެކޯޑިންގ ނުލައި ކިޔެވުން</li></ul></div></article>
+<article class="st"><div class="num">4</div><div class="bd"><h4>އެކުގައި ކިޔެވުން: އާޔަތް 5 އިން 7 އަށް</h4><div class="ph"><span>إِيَّاكَ نَعْبُدُ</span><span>وَإِيَّاكَ نَسْتَعِينُ <span class="mk">﴿٥﴾</span></span><span>ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ <span class="mk">﴿٦﴾</span></span><span>صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ</span><span>غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ</span><span>وَلَا ٱلضَّآلِّينَ <span class="mk">﴿٧﴾</span></span></div><ul class="drill"><li><b>×2</b>އަޑުއެހުން</li><li><b>×3</b>ރެކޯޑިންގއާ އެކު ކިޔެވުން</li><li><b>×2</b>ރެކޯޑިންގ ނުލައި ކިޔެވުން</li></ul></div></article>
+<article class="st"><div class="num">5</div><div class="bd"><h4>އަމިއްލައަށް ކިޔެވުން</h4><ul class="pl"><li>ރެކޯޑިންގ ނުލައި މުޅި ސޫރަތް ކިޔެވުން</li><li>ފޯނުން އަމިއްލަ އަޑު ރެކޯޑުކުރުން</li><li>ޤާރީގެ ރެކޯޑިންގއާ އަޅާކިޔުން</li></ul><div class="chk"><span>ދުވެލި އެއްގޮތްތޯ؟</span><span>އަޑު މައްޗަށާއި ތިރިއަށް ދިޔައީ އެއް ތަންތަނުގައިތޯ؟</span><span>އާޔަތް ނިންމީ އެއްގޮތަކަށްތޯ؟</span></div></div></article>
+</div></section>
+<div class="rtask" data-sec="maher" hidden><h3>މި ރާގުގެ މަސައްކަތްތައް</h3><ul class="tlist"></ul></div></div>
+<div class="rpanel" id="panel-ghamdi" data-k="ghamdi"><section class="rec" id="ghamdi">
+<header class="rh"><div><p class="eye">ރާގު 3</p><h2>ސަޢުދު އަލްޣާމިދީ</h2><p class="rar">سعد الغامدي</p></div><div class="au on-dark"><audio controls preload="metadata"><source src="https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete//001.mp3" type="audio/mpeg"><source src="https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete/001.mp3" type="audio/mpeg"></audio><a class="alt" href="https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete//001.mp3" target="_blank" rel="noopener">އޯޑިއޯ ލިންކު</a></div></header><div class="vid"><div class="vt"><h3>ކުރީގެ ތިލާވަތު: ވީޑިއޯ</h3><p>1411 ހ. (1991 މ.) ގެ ތިލާވަތު</p></div><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/gH4qiuzdXkI?rel=0&amp;enablejsapi=1" title="1411 ހ. (1991 މ.) ގެ ތިލާވަތު" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="alt dark" href="https://www.youtube.com/watch?v=gH4qiuzdXkI" target="_blank" rel="noopener">ވީޑިއޯ ނުފެންނަ ނަމަ YouTube އިން ހުޅުވާ</a></div>
+<div class="sts">
+<article class="st"><div class="num">1</div><div class="bd"><h4>އަޑުއެހުން</h4><ul class="pl"><li>ފުރަތަމަ ފަހަރު: ނުކިޔަވައި، ހަމައެކަނި އަޑުއެހުން</li><li>ދެވަނަ ފަހަރު: ލިޔުން ބަލަމުން އަޑުއެހުން</li><li>ތިންވަނަ ފަހަރު: އަޑު ނުނެރެ، ހިތުން އެކުގައި ކިޔެވުން</li></ul></div></article>
+<article class="st"><div class="num">2</div><div class="bd"><h4>ރާގު ދެނެގަތުން</h4><p class="focus"><small>މި ރާގުގައި ޚާއްޞަކޮށް ބަލާނެ ކަންތައް</small>ނޭވާއާއި އާޔަތް ނިންމާގޮތް</p><ul class="pl"><li>އާޔަތުގެ ފަހު ކަލިމަ ދަމަނީ ކިހާ ވަރަކަށް؟</li><li>އަޑު ނިމެނީ ކުއްލިއަކަށްތޯ، މަޑުމަޑުންތޯ؟</li></ul></div></article>
+<article class="st"><div class="num">3</div><div class="bd"><h4>އެކުގައި ކިޔެވުން: އާޔަތް 1 އިން 4 އަށް</h4><div class="ph"><span>بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ <span class="mk">﴿١﴾</span></span><span>ٱلْحَمْدُ لِلَّهِ</span><span>رَبِّ ٱلْعَـٰلَمِينَ <span class="mk">﴿٢﴾</span></span><span>ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ <span class="mk">﴿٣﴾</span></span><span>مَـٰلِكِ يَوْمِ ٱلدِّينِ <span class="mk">﴿٤﴾</span></span></div><ul class="drill"><li><b>×2</b>އަޑުއެހުން</li><li><b>×3</b>ރެކޯޑިންގއާ އެކު ކިޔެވުން</li><li><b>×2</b>ރެކޯޑިންގ ނުލައި ކިޔެވުން</li></ul></div></article>
+<article class="st"><div class="num">4</div><div class="bd"><h4>އެކުގައި ކިޔެވުން: އާޔަތް 5 އިން 7 އަށް</h4><div class="ph"><span>إِيَّاكَ نَعْبُدُ</span><span>وَإِيَّاكَ نَسْتَعِينُ <span class="mk">﴿٥﴾</span></span><span>ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ <span class="mk">﴿٦﴾</span></span><span>صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ</span><span>غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ</span><span>وَلَا ٱلضَّآلِّينَ <span class="mk">﴿٧﴾</span></span></div><ul class="drill"><li><b>×2</b>އަޑުއެހުން</li><li><b>×3</b>ރެކޯޑިންގއާ އެކު ކިޔެވުން</li><li><b>×2</b>ރެކޯޑިންގ ނުލައި ކިޔެވުން</li></ul></div></article>
+<article class="st"><div class="num">5</div><div class="bd"><h4>އަމިއްލައަށް ކިޔެވުން</h4><ul class="pl"><li>ރެކޯޑިންގ ނުލައި މުޅި ސޫރަތް ކިޔެވުން</li><li>ފޯނުން އަމިއްލަ އަޑު ރެކޯޑުކުރުން</li><li>ޤާރީގެ ރެކޯޑިންގއާ އަޅާކިޔުން</li></ul><div class="chk"><span>ދުވެލި އެއްގޮތްތޯ؟</span><span>އަޑު މައްޗަށާއި ތިރިއަށް ދިޔައީ އެއް ތަންތަނުގައިތޯ؟</span><span>އާޔަތް ނިންމީ އެއްގޮތަކަށްތޯ؟</span></div></div></article>
+</div></section>
+<div class="rtask" data-sec="ghamdi" hidden><h3>މި ރާގުގެ މަސައްކަތްތައް</h3><ul class="tlist"></ul></div></div>
+<section class="sec" id="profile"><div class="wrap"><div class="pcard">
+<div class="phead"><div><p class="eye">ޕްރޮފައިލް</p><h2 id="pName"></h2><p class="pmail" id="pEmail" dir="ltr"></p></div><button type="button" class="lo" id="logoutBtn">ލޮގްއައުޓް</button></div>
+<div class="vas" id="viewAs" hidden><span>ބަލާ ގޮތް</span><button type="button" data-as="">އެޑްމިން</button><button type="button" data-as="facilitator">ފެސިލިޓޭޓަރު</button><button type="button" data-as="student">ދަރިވަރު</button></div>
+<div class="pprog"><div class="bar"><i id="pBar"></i></div><span id="pCount"></span></div>
+<h3 id="pTasksH">ކުރަންޖެހޭ މަސައްކަތްތައް</h3>
+<div class="ptabs" id="pTabs" role="tablist"></div>
+<ul class="tlist" id="pTasks"></ul>
+<p class="muted" id="pEmpty" hidden>އަދި މަސައްކަތެއް ހަމަޖައްސާފައެއް ނެތް.</p>
+<p class="muted" id="pErr" role="alert"></p>
+</div></div></section>
+<section class="sec" id="fac" hidden><div class="wrap adm">
+<h2>ދަރިވަރުންގެ ޕްރޮގްރެސް</h2><p class="lead">ހުއްދަދީފައިވާ ދަރިވަރުންނާއި، ކޮންމެ ދަރިވަރެއްގެ މަސައްކަތްތައް</p>
+<p class="muted" id="fMsg" role="alert"></p>
+<div id="fList" class="flist"></div><p class="muted" id="fEmpty">އަދި ހުއްދަދީފައިވާ ދަރިވަރަކު ނެތް.</p>
+</div></section>
+<section class="sec alt" id="admin" hidden><div class="wrap adm">
+<h2>އެޑްމިން</h2><p class="lead">ދަރިވަރުންނާއި، މަސައްކަތްތަކާއި، ވެބްސައިޓުގެ ބައިތައް ބެލެހެއްޓުން</p>
+<p class="muted" id="aMsg" role="alert"></p>
+<div class="acard"><h3>ދަރިވަރުން <span id="aStuCount"></span></h3>
+<form id="aStuForm" class="aform" novalidate>
+<label for="aEmail">އީމެއިލް އެޑްރެސް <small>(ނުޖައްސަވާ ނަމަ ޔޫޒަރނޭމަކަށް ވާނީ ނަން)</small></label><input id="aEmail" type="email" dir="ltr" autocomplete="off">
+<label for="aName">ނަން</label><input id="aName" type="text" autocomplete="off">
+<label for="aId">ޕާސްވޯޑު (އައިޑީ ކާޑު ނަންބަރު)</label><input id="aId" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" required>
+<button type="submit">ދަރިވަރު އިތުރުކުރޭ</button></form>
+<ul class="alist" id="aStudents"></ul><p class="muted" id="aStuEmpty">އަދި ދަރިވަރަކު އިތުރުކޮށްފައެއް ނެތް.</p></div>
+<div class="acard"><h3>ފެސިލިޓޭޓަރުން <span id="aFacCount"></span></h3>
+<form id="aFacForm" class="aform" novalidate>
+<label for="fEmail">އީމެއިލް އެޑްރެސް</label><input id="fEmail" type="email" dir="ltr" autocomplete="off" required>
+<label for="fName">ނަން</label><input id="fName" type="text" autocomplete="off">
+<label for="fPw">ޕާސްވޯޑު (މަދުވެގެން 8 އަކުރު)</label><input id="fPw" type="text" dir="ltr" autocomplete="off" required>
+<button type="submit">ފެސިލިޓޭޓަރު އިތުރުކުރޭ</button></form>
+<ul class="alist" id="aFacs"></ul><p class="muted" id="aFacEmpty">އަދި ފެސިލިޓޭޓަރަކު އިތުރުކޮށްފައެއް ނެތް.</p></div>
+<div class="acard"><h3>މަސައްކަތްތައް</h3><ul class="alist" id="aTasks"></ul><p class="muted" id="aTaskEmpty">އަދި މަސައްކަތެއް ހަމަޖައްސާފައެއް ނެތް.</p></div>
+<div class="acard"><h3>ވެބްސައިޓުގެ ބައިތައް</h3><p class="muted">ފޮރުވާ ބައެއް ދަރިވަރުންނަކަށް ނުފެންނާނެ.</p><ul class="alist" id="aSections"></ul></div>
+<div class="acard"><h3>އެޑްމިންގެ ޕާސްވޯޑު ބަދަލުކުރުން</h3>
+<form id="aPwForm" class="aform" novalidate><label for="aPw">އައު ޕާސްވޯޑު (މަދުވެގެން 8 އަކުރު)</label><input id="aPw" type="password" dir="ltr" autocomplete="new-password" minlength="8" required><button type="submit">ބަދަލުކުރޭ</button></form></div>
+</div></section>
+<section class="sec" id="steps"><div class="wrap"><h2>ރާގަކަށް ކިޔަވާނެ ފަސް ފިޔަވަޅު</h2><p class="lead">ކޮންމެ ރާގެއްވެސް ދަސްކުރާނީ މި ތަރުތީބުން</p><div class="flow"><div><h3>އަޑުއެހުން</h3><p>ނުކިޔަވައި، ސަމާލުކަމާއެކު އަޑުއެހުން</p></div><div><h3>ދެނެގަތުން</h3><p>ރާގުގައި ހުރި ކަންކަން ފާހަގަކުރުން</p></div><div><h3>ތަކުރާރުކުރުން</h3><p>ރެކޯޑިންގއާ އެކު، ބައިބަޔަށް ކިޔެވުން</p></div><div><h3>ފަރިތަކުރުން</h3><p>ރެކޯޑިންގ ނުލައި ކިޔެވުން</p></div><div><h3>އަމިއްލައަށް ކިޔެވުން</h3><p>މުޅި ސޫރަތް ގުޅުވައިގެން ކިޔެވުން</p></div></div>
 <h2 style="margin-top:48px">އަޑުއަހާއިރު ބަލާނެ ފަސް ކަމެއް</h2><p class="lead">ރާގެއް އުފެދެނީ މި ފަސް ކަމުން</p><div class="feat"><div><h3>ދުވެލި</h3><p>ހަލުވިތޯ، މެދުމިންތޯ، މަޑުތޯ؟</p></div><div><h3>ކަލިމަތައް ގުޅުވާގޮތް</h3><p>އެއް ނޭވާއިން ކިޔަވަނީ ކިހާ ބައެއް؟</p></div><div><h3>އަޑުގެ ހަރަކާތް</h3><p>އަޑު މައްޗަށާއި ތިރިއަށް ދަނީ ކޮން ތަނެއްގައި؟</p></div><div><h3>ނޭވާ</h3><p>ނޭވާ ނަގަނީ ކޮން ތަނަކުން؟</p></div><div><h3>އާޔަތް ނިންމާގޮތް</h3><p>ފަހު ކަލިމަ ދަމަނީ ކިހާ ވަރަކަށް؟</p></div></div></div></section>
 <style>
 .fat{background:radial-gradient(800px 400px at 50% 0%,rgba(56,132,255,.4),transparent 65%),linear-gradient(160deg,#07173B,#0D2E78);color:#fff;text-align:center}.fat h2{color:var(--gold)}
@@ -73,14 +172,31 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 .drill{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;font-size:15px}.drill li{background:#E3EEFD;border-radius:99px;padding:0 14px}.drill b{font:700 15px system-ui,sans-serif;color:var(--teal);margin-inline-end:6px}
 .chk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:15px}.chk span{border:1px dashed #E0A93B;border-radius:10px;padding:0 12px;background:#FFF8E6}
 </style>
-<section class="rec" id="alafasy">
-<header class="rh"><div><p class="eye">ރާގު 1</p><h2>މިޝާރީ ރާޝިދު އަލްޢަފާސީ</h2><p class="rar">مشاري راشد العفاسي</p></div><div class="au on-dark"><audio controls preload="metadata"><source src="https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/1.mp3" type="audio/mpeg"></audio><a class="alt" href="https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/1.mp3" target="_blank" rel="noopener">އަޑު ނުޖެހޭ ނަމަ މިތަނުން ހުޅުވާ</a></div></header><div class="sts">
-<article class="st"><div class="num">1</div><div class="bd"><h4>އަޑުއެހުން</h4><ul class="pl"><li>ފުރަތަމަ ފަހަރު: ނުކިޔަވައި، ހަމައެކަނި އަޑުއެހުން</li><li>ދެވަނަ ފަހަރު: ލިޔުން ބަލަމުން އަޑުއެހުން</li><li>ތިންވަނަ ފަހަރު: އަޑު ނުނެރެ، ހިތުން އެކުގައި ކިޔެވުން</li></ul></div></article>
-<article class="st"><div class="num">2</div><div class="bd"><h4>ރާގު ދެނެގަތުން</h4><p class="focus"><small>މި ރާގުގައި ޚާއްޞަކޮށް ބަލާނެ ކަންތައް</small>އަޑު މައްޗަށާއި ތިރިއަށް ދާގޮތް</p><ul class="pl"><li>އަޑު އެންމެ މައްޗަށް ދަނީ ކޮން ކަލިމައެއްގައި؟</li><li>އެއް ކަލިމައިން އަނެއް ކަލިމައަށް އަޑު ބަދަލުވަނީ ކިހިނެއް؟</li></ul></div></article>
-<article class="st"><div class="num">3</div><div class="bd"><h4>އެކުގައި ކިޔެވުން: އާޔަތް 1 އިން 4 އަށް</h4><div class="ph"><span>بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ <span class="mk">﴿١﴾</span></span><span>ٱلْحَمْدُ لِلَّهِ</span><span>رَبِّ ٱلْعَـٰلَمِينَ <span class="mk">﴿٢﴾</span></span><span>ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ <span class="mk">﴿٣﴾</span></span><span>مَـٰلِكِ يَوْمِ ٱلدِّينِ <span class="mk">﴿٤﴾</span></span></div><ul class="drill"><li><b>×2</b>އަޑުއެހުން</li><li><b>×3</b>ރެކޯޑިންގއާ އެކު ކިޔެވުން</li><li><b>×2</b>ރެކޯޑިންގ ނުލައި ކިޔެވުން</li></ul></div></article>
-<article class="st"><div class="num">4</div><div class="bd"><h4>އެކުގައި ކިޔެވުން: އާޔަތް 5 އިން 7 އަށް</h4><div class="ph"><span>إِيَّاكَ نَعْبُدُ</span><span>وَإِيَّاكَ نَسْتَعِينُ <span class="mk">﴿٥﴾</span></span><span>ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ <span class="mk">﴿٦﴾</span></span><span>صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ</span><span>غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ</span><span>وَلَا ٱلضَّآلِّينَ <span class="mk">﴿٧﴾</span></span></div><ul class="drill"><li><b>×2</b>އަޑުއެހުން</li><li><b>×3</b>ރެކޯޑިންގއާ އެކު ކިޔެވުން</li><li><b>×2</b>ރެކޯޑިންގ ނުލައި ކިޔެވުން</li></ul></div></article>
-<article class="st"><div class="num">5</div><div class="bd"><h4>އަމިއްލައަށް ކިޔެވުން</h4><ul class="pl"><li>ރެކޯޑިންގ ނުލައި މުޅި ސޫރަތް ކިޔެވުން</li><li>ފޯނުން އަމިއްލަ އަޑު ރެކޯޑުކުރުން</li><li>ޤާރީގެ ރެކޯޑިންގއާ އަޅާކިޔުން</li></ul><div class="chk"><span>ދުވެލި އެއްގޮތްތޯ؟</span><span>އަޑު މައްޗަށާއި ތިރިއަށް ދިޔައީ އެއް ތަންތަނުގައިތޯ؟</span><span>އާޔަތް ނިންމީ އެއްގޮތަކަށްތޯ؟</span></div></div></article>
-</div></section>
+
+<style>
+.rtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rtab{font:inherit;cursor:pointer;text-align:center;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 8px;display:grid;gap:2px;box-shadow:0 6px 18px rgba(16,45,110,.07);color:var(--ink);transition:transform .15s,border-color .15s}
+.rtab b{font-size:clamp(19px,3vw,26px);color:var(--navy)}.rtab span{font-size:14px;color:var(--mute)}
+.rtab:hover{transform:translateY(-2px);border-color:#3B82F6}
+.rtab[aria-expanded="true"]{background:linear-gradient(135deg,#0D2E78,#1650C0);border-color:#0D2E78}
+.rtab[aria-expanded="true"] b{color:var(--gold)}.rtab[aria-expanded="true"] span{color:#CFE0F8}
+.rtab[hidden]{display:none}
+.rc a{display:grid;gap:0;text-align:start}
+.rc b{font:700 clamp(24px,3.4vw,32px)/1.7 var(--dv);color:var(--navy)}
+.rc span{font-size:16px;color:var(--ink)}.rc i{font:400 18px/1.8 var(--ar);color:var(--teal);font-style:normal}
+.rc a[aria-expanded="true"]{background:linear-gradient(135deg,#0D2E78,#1650C0);border-color:#0D2E78}
+.rc a[aria-expanded="true"] b{color:var(--gold)}.rc a[aria-expanded="true"] span,.rc a[aria-expanded="true"] i{color:#DCE8FA}
+.rc a[aria-expanded="true"]::before{background:var(--gold);color:var(--navy)}
+.rchint{margin-top:12px;font-size:14px;color:var(--mute)}
+.rcnote{margin-top:16px;background:linear-gradient(135deg,var(--navy),var(--navy2));border:0;border-radius:16px;padding:12px 18px;font-size:18px;font-weight:700;color:#fff;text-align:center;box-shadow:0 8px 22px rgba(20,58,140,.18)}
+body.locked .hero .wrap{padding-bottom:8px}.hero h1{margin-top:0}.hero .eye{margin:14px 0 6px}body.locked #preview{padding-top:28px}
+.rpanel{display:none}.rpanel.open{display:block}
+.rpanel .rec{background:transparent!important;padding-bottom:28px}
+.rtask{max-width:1080px;margin:0 auto 40px;padding:0 20px}.rtask[hidden]{display:none}
+.rtask h3{font-size:21px;color:var(--navy);margin-bottom:10px}
+@media (max-width:480px){.rtab span{font-size:12px}}
+</style>
+
 <style>
 .tl{list-style:none;padding:0;display:grid;gap:22px;position:relative}
 .ti{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:start}
@@ -92,26 +208,7 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 @media (max-width:560px){.ti{grid-template-columns:1fr}.yr{position:static;display:flex;gap:10px;justify-content:center;align-items:baseline}}
 .solo{display:grid;gap:10px;justify-items:start}.solo .fr{width:100%}.solo .arn{font:400 30px/1.9 var(--ar);color:var(--teal)}
 </style>
-<section class="sec alt" id="evolution"><div class="wrap"><h2>މިޝާރީގެ ތިލާވަތު އަހަރުތަކާއެކު ބަދަލުވެފައިވާ ގޮތް</h2><p class="lead">ސޫރަތުލްފާތިޙާ: އެންމެ ކުރީގެ ރެކޯޑިންގތަކުން ފެށިގެން ފަހުގެ ރެކޯޑިންގތަކާ ހަމައަށް</p><ol class="tl"><li class="ti"><div class="yr"><b>1419 ހ.</b><span>1999 މ.</span></div><div class="tb"><h3>ތަރާވީޙް ނަމާދުގެ ތިލާވަތު: ސޫރަތުލްއަޢުލާ</h3><p class="muted">1419 ގެ ސޫރަތުލްފާތިޙާގެ ރެކޯޑިންގއެއް ނުލިބުނު</p><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/j990cPq695w?rel=0" title="ތަރާވީޙް ނަމާދުގެ ތިލާވަތު: ސޫރަތުލްއަޢުލާ" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="alt dark" href="https://www.youtube.com/watch?v=j990cPq695w" target="_blank" rel="noopener">ވީޑިއޯ ނުފެންނަ ނަމަ YouTube އިން ހުޅުވާ</a></div></li><li class="ti"><div class="yr"><b>1421 ހ.</b><span>2000 މ.</span></div><div class="tb"><h3>ސޫރަތުލްފާތިޙާ</h3><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/v4nDm10UExE?rel=0" title="ސޫރަތުލްފާތިޙާ" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="alt dark" href="https://www.youtube.com/watch?v=v4nDm10UExE" target="_blank" rel="noopener">ވީޑިއޯ ނުފެންނަ ނަމަ YouTube އިން ހުޅުވާ</a></div></li><li class="ti"><div class="yr"><b>1424 ހ.</b></div><div class="tb"><h3>ސޫރަތުލްފާތިޙާ: ފުރަތަމަ މުރައްތަލް މުޞްޙަފު</h3><div class="fr"><video controls preload="none" playsinline src="https://archive.org/download/way2sona_20161026_1757/%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%A7%D8%AA%D8%AD%D8%A9%20%D9%85%D8%B4%D8%A7%D8%B1%D9%89%20%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%89%20%D8%A7%D9%84%D9%85%D8%B5%D8%AD%D9%81%20%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D9%84%201424%D9%87%D9%80%20Surah%20Al-Fatiha.mp4"></video></div><a class="alt dark" href="https://archive.org/details/way2sona_20161026_1757" target="_blank" rel="noopener">ވީޑިއޯ ނުޖެހޭ ނަމަ archive.org އިން ހުޅުވާ</a></div></li><li class="ti"><div class="yr"><b>1426 ހ.</b></div><div class="tb"><h3>ސޫރަތުލްފާތިޙާއާއި ސޫރަތުލްޤަދްރު: އަލްމަސްޖިދުލްކަބީރު</h3><div class="fr"><video controls preload="none" playsinline src="https://archive.org/download/nordarby_20161021_2204/%D8%B3%D9%88%D8%B1%D8%AA%D9%8A%20%D8%A7%D9%84%D9%81%D8%A7%D8%AA%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D9%82%D8%AF%D8%B1%20%D8%A8%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF%20%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1%20%D8%B9%D8%A7%D9%85%201426%20%D9%87%D9%80%20%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%20%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%8A.mp4"></video></div><a class="alt dark" href="https://archive.org/details/nordarby_20161021_2204" target="_blank" rel="noopener">ވީޑިއޯ ނުޖެހޭ ނަމަ archive.org އިން ހުޅުވާ</a></div></li><li class="ti"><div class="yr"><b>1430 ހ.</b></div><div class="tb"><h3>ސޫރަތުލްފާތިޙާ: ކެލިފޯނިއާ</h3><div class="fr"><video controls preload="none" playsinline src="https://archive.org/download/way2sona_20161026_1757/%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%A7%D8%AA%D8%AD%D8%A9%20%D9%85%D8%B4%D8%A7%D8%B1%D9%89%20%D8%A7%D9%84%D8%B9%D9%81%D8%A7%D8%B3%D9%89%20%D9%85%D9%86%20%D9%83%D8%A7%D9%84%D9%8A%D9%81%D9%88%D8%B1%D9%86%D9%8A%D8%A7%201430%D9%87%D9%80%20Surah%20Al-Fatiha.mp4"></video></div><a class="alt dark" href="https://archive.org/details/way2sona_20161026_1757" target="_blank" rel="noopener">ވީޑިއޯ ނުޖެހޭ ނަމަ archive.org އިން ހުޅުވާ</a></div></li><li class="ti"><div class="yr"><b>ފަހުގެ</b></div><div class="tb"><h3>ސޫރަތުލްފާތިޙާ: ރަސްމީ ޗެނަލުގައި 2017 ގައި ޝާއިޢުކުރި ވީޑިއޯ</h3><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/pUb9EW770d0?rel=0" title="ސޫރަތުލްފާތިޙާ: ރަސްމީ ޗެނަލުގައި 2017 ގައި ޝާއިޢުކުރި ވީޑިއޯ" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="alt dark" href="https://www.youtube.com/watch?v=pUb9EW770d0" target="_blank" rel="noopener">ވީޑިއޯ ނުފެންނަ ނަމަ YouTube އިން ހުޅުވާ</a></div></li></ol><div class="task"><h3>އަޑުއަހާއިރު ބަލާނެ ކަންކަން</h3><p>ކޮންމެ ރެކޯޑިންގއެއް އޭގެ ކުރީ ރެކޯޑިންގއާ އަޅާކިޔާށެވެ. ދުވެލި، އަޑުގެ ހަރަކާތް، ނޭވާ އަދި އާޔަތް ނިންމާގޮތުން ބަދަލުވެފައިވަނީ ކޮން ކަމެއް؟</p></div></div></section>
-<section class="sec" id="kandari"><div class="wrap solo"><p class="arn">فهد الكندري</p><h2>ފަހުދު އަލްކަންދަރީގެ ސޫރަތުލްފާތިޙާ</h2><p class="lead">YouTube ގައި މަޝްހޫރު ތިލާވަތެއް</p><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/bxFGSbv48jY?rel=0" title="ފަހުދު އަލްކަންދަރީ: ސޫރަތުލްފާތިޙާ" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="alt dark" href="https://www.youtube.com/watch?v=bxFGSbv48jY" target="_blank" rel="noopener">ވީޑިއޯ ނުފެންނަ ނަމަ YouTube އިން ހުޅުވާ</a></div></section>
-<section class="rec" id="maher">
-<header class="rh"><div><p class="eye">ރާގު 2</p><h2>މާހިރު އަލްމުޢައިޤިލީ</h2><p class="rar">ماهر المعيقلي</p></div><div class="au on-dark"><audio controls preload="metadata"><source src="https://download.quranicaudio.com/quran/maher_almu3aiqly/year1440//001.mp3" type="audio/mpeg"><source src="https://download.quranicaudio.com/quran/maher_almu3aiqly/year1440/001.mp3" type="audio/mpeg"></audio><a class="alt" href="https://download.quranicaudio.com/quran/maher_almu3aiqly/year1440//001.mp3" target="_blank" rel="noopener">އަޑު ނުޖެހޭ ނަމަ މިތަނުން ހުޅުވާ</a></div></header><div class="vid"><div class="vt"><h3>ކުރީގެ ތިލާވަތު: ވީޑިއޯ</h3><p>1427 ހ. ގެ ތަރާވީޙް ނަމާދުގެ ތިލާވަތު</p></div><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/yQJajeTPdBI?rel=0" title="1427 ހ. ގެ ތަރާވީޙް ނަމާދުގެ ތިލާވަތު" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="alt dark" href="https://www.youtube.com/watch?v=yQJajeTPdBI" target="_blank" rel="noopener">ވީޑިއޯ ނުފެންނަ ނަމަ YouTube އިން ހުޅުވާ</a></div>
-<div class="sts">
-<article class="st"><div class="num">1</div><div class="bd"><h4>އަޑުއެހުން</h4><ul class="pl"><li>ފުރަތަމަ ފަހަރު: ނުކިޔަވައި، ހަމައެކަނި އަޑުއެހުން</li><li>ދެވަނަ ފަހަރު: ލިޔުން ބަލަމުން އަޑުއެހުން</li><li>ތިންވަނަ ފަހަރު: އަޑު ނުނެރެ، ހިތުން އެކުގައި ކިޔެވުން</li></ul></div></article>
-<article class="st"><div class="num">2</div><div class="bd"><h4>ރާގު ދެނެގަތުން</h4><p class="focus"><small>މި ރާގުގައި ޚާއްޞަކޮށް ބަލާނެ ކަންތައް</small>ދުވެއްޔާއި ކަލިމަތައް ގުޅުވާގޮތް</p><ul class="pl"><li>ދުވެލި ހަލުވިތޯ، މަޑުތޯ؟</li><li>ކަލިމަތަކުގެ ދެމެދުގައި މަޑުޖެހުމެއް އިވޭތޯ؟</li></ul></div></article>
-<article class="st"><div class="num">3</div><div class="bd"><h4>އެކުގައި ކިޔެވުން: އާޔަތް 1 އިން 4 އަށް</h4><div class="ph"><span>بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ <span class="mk">﴿١﴾</span></span><span>ٱلْحَمْدُ لِلَّهِ</span><span>رَبِّ ٱلْعَـٰلَمِينَ <span class="mk">﴿٢﴾</span></span><span>ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ <span class="mk">﴿٣﴾</span></span><span>مَـٰلِكِ يَوْمِ ٱلدِّينِ <span class="mk">﴿٤﴾</span></span></div><ul class="drill"><li><b>×2</b>އަޑުއެހުން</li><li><b>×3</b>ރެކޯޑިންގއާ އެކު ކިޔެވުން</li><li><b>×2</b>ރެކޯޑިންގ ނުލައި ކިޔެވުން</li></ul></div></article>
-<article class="st"><div class="num">4</div><div class="bd"><h4>އެކުގައި ކިޔެވުން: އާޔަތް 5 އިން 7 އަށް</h4><div class="ph"><span>إِيَّاكَ نَعْبُدُ</span><span>وَإِيَّاكَ نَسْتَعِينُ <span class="mk">﴿٥﴾</span></span><span>ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ <span class="mk">﴿٦﴾</span></span><span>صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ</span><span>غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ</span><span>وَلَا ٱلضَّآلِّينَ <span class="mk">﴿٧﴾</span></span></div><ul class="drill"><li><b>×2</b>އަޑުއެހުން</li><li><b>×3</b>ރެކޯޑިންގއާ އެކު ކިޔެވުން</li><li><b>×2</b>ރެކޯޑިންގ ނުލައި ކިޔެވުން</li></ul></div></article>
-<article class="st"><div class="num">5</div><div class="bd"><h4>އަމިއްލައަށް ކިޔެވުން</h4><ul class="pl"><li>ރެކޯޑިންގ ނުލައި މުޅި ސޫރަތް ކިޔެވުން</li><li>ފޯނުން އަމިއްލަ އަޑު ރެކޯޑުކުރުން</li><li>ޤާރީގެ ރެކޯޑިންގއާ އަޅާކިޔުން</li></ul><div class="chk"><span>ދުވެލި އެއްގޮތްތޯ؟</span><span>އަޑު މައްޗަށާއި ތިރިއަށް ދިޔައީ އެއް ތަންތަނުގައިތޯ؟</span><span>އާޔަތް ނިންމީ އެއްގޮތަކަށްތޯ؟</span></div></div></article>
-</div></section>
-<section class="rec" id="ghamdi">
-<header class="rh"><div><p class="eye">ރާގު 3</p><h2>ސަޢުދު އަލްޣާމިދީ</h2><p class="rar">سعد الغامدي</p></div><div class="au on-dark"><audio controls preload="metadata"><source src="https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete//001.mp3" type="audio/mpeg"><source src="https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete/001.mp3" type="audio/mpeg"></audio><a class="alt" href="https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete//001.mp3" target="_blank" rel="noopener">އަޑު ނުޖެހޭ ނަމަ މިތަނުން ހުޅުވާ</a></div></header><div class="vid"><div class="vt"><h3>ކުރީގެ ތިލާވަތު: ވީޑިއޯ</h3><p>1411 ހ. (1991 މ.) ގެ ތިލާވަތު</p></div><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/gH4qiuzdXkI?rel=0" title="1411 ހ. (1991 މ.) ގެ ތިލާވަތު" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="alt dark" href="https://www.youtube.com/watch?v=gH4qiuzdXkI" target="_blank" rel="noopener">ވީޑިއޯ ނުފެންނަ ނަމަ YouTube އިން ހުޅުވާ</a></div>
-<div class="sts">
-<article class="st"><div class="num">1</div><div class="bd"><h4>އަޑުއެހުން</h4><ul class="pl"><li>ފުރަތަމަ ފަހަރު: ނުކިޔަވައި، ހަމައެކަނި އަޑުއެހުން</li><li>ދެވަނަ ފަހަރު: ލިޔުން ބަލަމުން އަޑުއެހުން</li><li>ތިންވަނަ ފަހަރު: އަޑު ނުނެރެ، ހިތުން އެކުގައި ކިޔެވުން</li></ul></div></article>
-<article class="st"><div class="num">2</div><div class="bd"><h4>ރާގު ދެނެގަތުން</h4><p class="focus"><small>މި ރާގުގައި ޚާއްޞަކޮށް ބަލާނެ ކަންތައް</small>ނޭވާއާއި އާޔަތް ނިންމާގޮތް</p><ul class="pl"><li>އާޔަތުގެ ފަހު ކަލިމަ ދަމަނީ ކިހާ ވަރަކަށް؟</li><li>އަޑު ނިމެނީ ކުއްލިއަކަށްތޯ، މަޑުމަޑުންތޯ؟</li></ul></div></article>
-<article class="st"><div class="num">3</div><div class="bd"><h4>އެކުގައި ކިޔެވުން: އާޔަތް 1 އިން 4 އަށް</h4><div class="ph"><span>بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ <span class="mk">﴿١﴾</span></span><span>ٱلْحَمْدُ لِلَّهِ</span><span>رَبِّ ٱلْعَـٰلَمِينَ <span class="mk">﴿٢﴾</span></span><span>ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ <span class="mk">﴿٣﴾</span></span><span>مَـٰلِكِ يَوْمِ ٱلدِّينِ <span class="mk">﴿٤﴾</span></span></div><ul class="drill"><li><b>×2</b>އަޑުއެހުން</li><li><b>×3</b>ރެކޯޑިންގއާ އެކު ކިޔެވުން</li><li><b>×2</b>ރެކޯޑިންގ ނުލައި ކިޔެވުން</li></ul></div></article>
-<article class="st"><div class="num">4</div><div class="bd"><h4>އެކުގައި ކިޔެވުން: އާޔަތް 5 އިން 7 އަށް</h4><div class="ph"><span>إِيَّاكَ نَعْبُدُ</span><span>وَإِيَّاكَ نَسْتَعِينُ <span class="mk">﴿٥﴾</span></span><span>ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ <span class="mk">﴿٦﴾</span></span><span>صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ</span><span>غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ</span><span>وَلَا ٱلضَّآلِّينَ <span class="mk">﴿٧﴾</span></span></div><ul class="drill"><li><b>×2</b>އަޑުއެހުން</li><li><b>×3</b>ރެކޯޑިންގއާ އެކު ކިޔެވުން</li><li><b>×2</b>ރެކޯޑިންގ ނުލައި ކިޔެވުން</li></ul></div></article>
-<article class="st"><div class="num">5</div><div class="bd"><h4>އަމިއްލައަށް ކިޔެވުން</h4><ul class="pl"><li>ރެކޯޑިންގ ނުލައި މުޅި ސޫރަތް ކިޔެވުން</li><li>ފޯނުން އަމިއްލަ އަޑު ރެކޯޑުކުރުން</li><li>ޤާރީގެ ރެކޯޑިންގއާ އަޅާކިޔުން</li></ul><div class="chk"><span>ދުވެލި އެއްގޮތްތޯ؟</span><span>އަޑު މައްޗަށާއި ތިރިއަށް ދިޔައީ އެއް ތަންތަނުގައިތޯ؟</span><span>އާޔަތް ނިންމީ އެއްގޮތަކަށްތޯ؟</span></div></div></article>
-</div></section>
+<section class="sec" id="kandari"><div class="wrap solo"><p class="arn">فهد الكندري</p><h2>ފަހުދު އަލްކަންދަރީގެ ސޫރަތުލްފާތިޙާ</h2><p class="lead">YouTube ގައި މަޝްހޫރު ތިލާވަތެއް</p><div class="fr"><iframe src="https://www.youtube-nocookie.com/embed/bxFGSbv48jY?rel=0&amp;enablejsapi=1" title="ފަހުދު އަލްކަންދަރީ: ސޫރަތުލްފާތިޙާ" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="alt dark" href="https://www.youtube.com/watch?v=bxFGSbv48jY" target="_blank" rel="noopener">ވީޑިއޯ ނުފެންނަ ނަމަ YouTube އިން ހުޅުވާ</a></div></section>
 <style>
 .cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:20px}
 .cmp div.c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px}
@@ -121,15 +218,15 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 .day div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.day b{display:block;font-size:24px;color:var(--teal)}
 footer{background:var(--navy);color:#A9C3EC;text-align:center;padding:26px 20px;font-size:15px}footer b{color:var(--gold);display:block;font-size:18px}
 </style>
-<section class="sec" id="compare"><div class="wrap"><h2>ތިން ރާގު އަޅާކިޔުން</h2><p class="lead">ތިން ރެކޯޑިންގ ޖެހިޖެހިގެން އަޑުއެހުން</p><div class="cmp"><div class="c"><b>مشاري راشد العفاسي</b><span>މިޝާރީ ރާޝިދު އަލްޢަފާސީ</span><div class="au "><audio controls preload="metadata"><source src="https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/1.mp3" type="audio/mpeg"></audio><a class="alt" href="https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/1.mp3" target="_blank" rel="noopener">އަޑު ނުޖެހޭ ނަމަ މިތަނުން ހުޅުވާ</a></div></div><div class="c"><b>ماهر المعيقلي</b><span>މާހިރު އަލްމުޢައިޤިލީ</span><div class="au "><audio controls preload="metadata"><source src="https://download.quranicaudio.com/quran/maher_almu3aiqly/year1440//001.mp3" type="audio/mpeg"><source src="https://download.quranicaudio.com/quran/maher_almu3aiqly/year1440/001.mp3" type="audio/mpeg"></audio><a class="alt" href="https://download.quranicaudio.com/quran/maher_almu3aiqly/year1440//001.mp3" target="_blank" rel="noopener">އަޑު ނުޖެހޭ ނަމަ މިތަނުން ހުޅުވާ</a></div></div><div class="c"><b>سعد الغامدي</b><span>ސަޢުދު އަލްޣާމިދީ</span><div class="au "><audio controls preload="metadata"><source src="https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete//001.mp3" type="audio/mpeg"><source src="https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete/001.mp3" type="audio/mpeg"></audio><a class="alt" href="https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete//001.mp3" target="_blank" rel="noopener">އަޑު ނުޖެހޭ ނަމަ މިތަނުން ހުޅުވާ</a></div></div></div><div class="qs"><p>ތިން ރާގުގެ ތެރެއިން އެންމެ ފަސޭހައީ ކޮން ރާގެއް؟</p><p>އެ ރާގުން އަމިއްލަ ކިޔެވުމަށް ގެންނާނީ ކޮން ކަމެއް؟</p></div></div></section>
+<section class="sec" id="compare"><div class="wrap"><h2>ތިން ރާގު އަޅާކިޔުން</h2><p class="lead">ތިން ރެކޯޑިންގ ޖެހިޖެހިގެން އަޑުއެހުން</p><div class="cmp"><div class="c"><b>مشاري راشد العفاسي</b><span>މިޝާރީ ރާޝިދު އަލްޢަފާސީ</span><div class="au "><audio controls preload="metadata"><source src="https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/1.mp3" type="audio/mpeg"></audio><a class="alt" href="https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/1.mp3" target="_blank" rel="noopener">އޯޑިއޯ ލިންކު</a></div></div><div class="c"><b>ماهر المعيقلي</b><span>މާހިރު އަލްމުޢައިޤިލީ</span><div class="au "><audio controls preload="metadata"><source src="https://server12.mp3quran.net/maher/001.mp3" type="audio/mpeg"><source src="https://download.quranicaudio.com/quran/maher_almu3aiqly/year1440//001.mp3" type="audio/mpeg"><source src="https://download.quranicaudio.com/quran/maher_almu3aiqly/year1440/001.mp3" type="audio/mpeg"></audio><a class="alt" href="https://server12.mp3quran.net/maher/001.mp3" target="_blank" rel="noopener">އޯޑިއޯ ލިންކު</a></div></div><div class="c"><b>سعد الغامدي</b><span>ސަޢުދު އަލްޣާމިދީ</span><div class="au "><audio controls preload="metadata"><source src="https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete//001.mp3" type="audio/mpeg"><source src="https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete/001.mp3" type="audio/mpeg"></audio><a class="alt" href="https://download.quranicaudio.com/quran/sa3d_al-ghaamidi/complete//001.mp3" target="_blank" rel="noopener">އޯޑިއޯ ލިންކު</a></div></div></div><div class="qs"><p>ތިން ރާގުގެ ތެރެއިން އެންމެ ފަސޭހައީ ކޮން ރާގެއް؟</p><p>އެ ރާގުން އަމިއްލަ ކިޔެވުމަށް ގެންނާނީ ކޮން ކަމެއް؟</p></div></div></section>
 <section class="sec alt" id="practice"><div class="wrap"><h2>ގޭގައި ފަރިތަކުރުން</h2><p class="lead">ކޮންމެ ދުވަހަކު 15 މިނެޓު</p><div class="day"><div><b>5 މިނެޓު</b>ހޮވި ޤާރީގެ ރެކޯޑިންގ އަޑުއެހުން</div><div><b>7 މިނެޓު</b>ރެކޯޑިންގއާ އެކު، އަދި ނުލައި ބައިބަޔަށް ކިޔެވުން</div><div><b>3 މިނެޓު</b>އަމިއްލަ އަޑު ރެކޯޑުކޮށް، އަޅާކިޔުން</div></div></div></section>
-<footer><b>އަޑުއެހުން · ދެނެގަތުން · ތަކުރާރުކުރުން · ފަރިތަކުރުން · އަމިއްލައަށް ކިޔެވުން</b>އިލްމް އިންސްޓިޓިއުޓް ފޮރ އިސްލާމިކް ސްޓަޑީޒް، މާލެ ކެމްޕަސް</footer>
+<footer>މިއީ އިލްމް އިންސްޓިޓިއުޓްގެ މާލެ ކެމްޕަހުގެ ވޯކްޝޮޕްތަކަށް ތައްޔާރުކޮށްފައިވާ ވެބްސައިޓެކެވެ.</footer>
 <style>
 /* light hero + nav */
 .top{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 2px 14px rgba(16,45,110,.06)}
 .brand{color:var(--teal)}
 .top nav a{color:var(--ink)}.top nav a:hover{background:var(--sand);color:var(--teal)}
-.hero{background:radial-gradient(700px 380px at 100% 0%,rgba(59,130,246,.16),transparent 65%),radial-gradient(520px 320px at 0% 100%,rgba(255,200,87,.18),transparent 65%),var(--paper);color:var(--ink)}
+.hero{background:var(--paper);color:var(--ink)}
 .hero::before{display:none}
 .hero .wrap{padding-top:52px;padding-bottom:56px}
 .hero .eye{display:inline-block;background:var(--sand);color:var(--teal);border:1px solid var(--line);border-radius:99px;padding:2px 16px;font-size:14px}
@@ -145,7 +242,7 @@ footer{background:var(--navy);color:#A9C3EC;text-align:center;padding:26px 20px;
 <style>
 /* hamburger menu */
 .top .wrap{position:relative;justify-content:space-between}
-.burger{width:46px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-content:center;gap:5px;cursor:pointer;margin-inline-start:auto}
+.burger{width:46px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-content:center;gap:5px;cursor:pointer}.uchip{margin-inline-start:auto;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;font-size:15px;color:var(--teal);background:var(--sand);border:1px solid var(--line);border-radius:99px;padding:2px 16px}
 .burger span{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--navy);transition:transform .2s,opacity .2s}
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
@@ -162,5 +259,238 @@ b.addEventListener('click',function(e){e.stopPropagation();set(!m.classList.cont
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('click',function(e){if(!m.contains(e.target))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+</script>
+<style>
+/* login gate + profile */
+body.locked #steps,body.locked #fatihah,body.locked #profile,body.locked #raagu,body.locked .rpanel,body.locked #kandari,body.locked #compare,body.locked #practice,body.locked .lk{display:none!important}
+body:not(.locked) .pub{display:none!important}
+#gate{display:none}body.show-gate #gate{display:grid}body.show-gate{overflow:hidden}
+#gate{min-height:100%;position:fixed;inset:0;z-index:20;overflow:auto;place-items:center;padding:20px;background:var(--paper)}
+.gx{position:absolute;inset-inline-end:14px;top:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font:22px/1 system-ui,sans-serif;cursor:pointer;padding:0}
+.gbox button.gx{background:#fff;color:var(--ink);padding:0;font:22px/1 system-ui,sans-serif;border:1px solid var(--line);border-radius:50%}
+.lbtn{font:inherit;font-size:16px;font-weight:700;color:#fff;border:0;border-radius:99px;padding:4px 20px;cursor:pointer;background:linear-gradient(135deg,#3B82F6,#1746A2)}
+.locknote{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 8px 22px rgba(16,45,110,.08);display:grid;gap:10px;justify-items:start}.locknote h2{font-size:24px;color:var(--navy)}.locknote p{color:var(--mute)}
+.gbox{position:relative;width:min(100%,420px);background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 24px;box-shadow:0 18px 44px rgba(16,45,110,.14);display:grid;gap:10px}
+.gbox .gk{color:var(--teal);font-size:14px}.gbox h1{font-size:30px;color:var(--navy);line-height:1.6}.gbox .gl{color:var(--mute);font-size:15px;margin-bottom:6px}
+.gbox label{font-size:15px;color:var(--ink)}
+.gbox input{font:16px system-ui,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;width:100%;text-align:left}
+.gbox input:focus{outline:none;border-color:#3B82F6;box-shadow:0 0 0 4px rgba(59,130,246,.15)}
+.gbox button{font:inherit;font-weight:700;font-size:18px;color:#fff;border:0;border-radius:12px;padding:8px 14px;cursor:pointer;background:linear-gradient(135deg,#3B82F6,#1746A2)}
+.gbox button[disabled]{opacity:.6;cursor:wait}
+#gateMsg{min-height:1.6em;color:#B42318;font-size:15px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 22px rgba(16,45,110,.08);display:grid;gap:14px}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.phead .eye{color:var(--teal);font-size:14px}.pmail{color:var(--mute);font:15px system-ui,sans-serif;text-align:right}
+.vas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px;padding:10px 14px;background:var(--sand);border:1px solid var(--line);border-radius:14px}.vas[hidden]{display:none}.vas span{color:var(--mute);font-size:15px;margin-inline-end:4px}.vas button{font:inherit;font-size:15px;background:#fff;color:var(--teal);border:1px solid var(--line);border-radius:99px;padding:2px 16px;cursor:pointer}.vas button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.lo{font:inherit;font-size:15px;background:#fff;color:var(--teal);border:1px solid var(--line);border-radius:99px;padding:2px 18px;cursor:pointer}
+.pprog{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--mute)}
+.bar{flex:1;height:10px;border-radius:9px;background:var(--sand);overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#3B82F6,#1746A2);transition:width .3s}
+.pcard h3{font-size:20px;color:var(--navy)}
+body.app .vhide{display:none!important}
+#backbar{display:none;position:sticky;top:61px;z-index:4;align-items:center;gap:12px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:6px max(16px,calc((100% - 1040px)/2))}
+body.app:not([data-view="home"]) #backbar{display:flex}
+#backBtn{width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);font:700 22px/1 system-ui,sans-serif;cursor:pointer}
+#viewTitle{font-size:19px;color:var(--navy)}
+.tau{display:grid;gap:4px;margin:8px 0 2px}.tau span{font-size:14px;color:var(--teal)}.tau span b{direction:ltr;unicode-bidi:isolate;display:inline-block;margin-inline-start:10px;padding:0 10px;border-radius:99px;background:var(--sand);color:var(--navy);font:700 13px system-ui,sans-serif}.tau span b:empty{display:none}.tau audio{width:100%;height:40px}
+.acard .aform+.alist{margin-top:16px}
+.stars{display:flex;gap:4px;direction:ltr;justify-content:flex-end}.ftask .stars button{font:26px/1 system-ui,sans-serif;border:0;background:none;color:#C9D4E8;padding:2px 4px;cursor:pointer}.ftask .stars button.on{color:#F5A623}.frep{margin:0;padding:6px 12px;border-radius:10px;background:var(--sand);font-size:15px}.frep b{color:var(--teal)}
+.tlist .fb.rate{direction:ltr;text-align:right;background:none;border:0;padding:0;font:22px/1.2 system-ui,sans-serif;color:#F5A623;letter-spacing:2px}.rep{display:grid;gap:6px;margin:8px 0 2px}.rep textarea{font:inherit;font-size:16px;line-height:1.9;border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;width:100%;resize:vertical}.rep button{font:inherit;font-size:15px;justify-self:start;border-radius:10px;padding:4px 16px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--teal)}
+.pwrow{display:flex;gap:8px;flex-basis:100%;width:100%;margin-top:8px}.pwrow[hidden]{display:none}.pwrow input{flex:1;min-width:0;font:16px system-ui,sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px}.pwrow button{font:inherit;font-size:15px;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:2px 16px;cursor:pointer}
+#gate .gbox h1,#gate .gbox .gk{text-align:center}
+body.locked #burger,body.locked #menu{display:none!important}
+#rtabs{display:flex;gap:8px;flex:1}#rtabs[hidden]{display:none}#rtabs button{flex:1;max-width:190px;font:inherit;font-size:18px;font-weight:700;background:#fff;color:var(--navy);border:1.5px solid var(--line);border-radius:12px;padding:4px 10px;cursor:pointer}#rtabs button.on{background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold);border-color:var(--navy)}#rtabs button[hidden]{display:none}
+.rpanel.tt .rec,.rpanel.tt .rmore{display:none}.rpanel:not(.tt) .rtask{display:none}.rpanel.tt .rtask{margin-top:22px}.rmore>summary{display:none}
+body.app[data-view="home"] footer,body.app[data-view="home"] .hero p.lead,body.app[data-view="home"] .rchint{display:none}
+body.app[data-view="home"] .hero{min-height:calc(100dvh - 61px);display:grid}
+body.app[data-view="home"] .hero .wrap{width:100%;padding-top:16px;padding-bottom:16px;display:grid;align-content:center}
+body.app[data-view="home"] .hero h1{font-size:clamp(26px,5vw,48px)}
+body.app[data-view="home"] .rc{margin-top:18px;gap:12px}
+body.app[data-view="home"] .rc a{padding-top:8px;padding-bottom:8px}
+body.app[data-view="home"] .rc b{font-size:clamp(22px,3vw,30px);line-height:1.6}
+body.app .sec{padding:28px 0}
+.tlist{counter-reset:tk}.tlist li{counter-increment:tk}.tlist b::before{content:"މަސައްކަތް " counter(tk) ": ";color:var(--teal)}
+.rmore{max-width:1080px;margin:0 auto 40px;padding:0 20px}
+.rmore>summary{cursor:pointer;list-style:none;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 18px;font-size:18px;color:var(--teal);font-weight:700}
+.rmore>summary::-webkit-details-marker{display:none}.rmore[open]>summary{margin-bottom:10px}
+.rmore .sts,.rmore .vid{padding-inline:0}
+.ptabs{display:flex;gap:8px}.ptabs:empty{display:none}
+.ptabs button{flex:1 1 0;min-width:0;font:inherit;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:6px 4px;display:grid;gap:0;justify-items:center;color:var(--navy)}
+.ptabs b{font-size:18px;white-space:nowrap}.ptabs span{font:13px system-ui,sans-serif;color:var(--mute);direction:ltr;unicode-bidi:isolate}
+.ptabs button[aria-selected="true"]{background:linear-gradient(135deg,#0D2E78,#1650C0);border-color:#0D2E78}
+.ptabs button[aria-selected="true"] b{color:var(--gold)}.ptabs button[aria-selected="true"] span{color:#DCE8FA}
+.tlist{list-style:none;padding:0;display:grid;gap:10px}
+.tlist label{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;background:var(--paper)}
+.tlist input{width:24px;height:24px;margin-top:8px;accent-color:#1D5FD1}
+.tlist b{display:block;font-size:18px;color:var(--ink)}.tlist small{display:block;color:var(--mute);font-size:15px}
+.gbox label small{color:var(--mute);font-size:13px}
+.adm{display:grid;gap:16px}.adm h2,.adm .lead{margin:0}
+.acard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px;box-shadow:0 6px 18px rgba(16,45,110,.07)}
+.acard h3{font-size:19px;color:var(--navy)}.acard h3 span{color:var(--mute);font:15px system-ui,sans-serif}
+.aform{display:grid;gap:6px}.aform label{font-size:15px}
+.aform input,.aform select{font:16px system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;width:100%;background:#fff}
+.aform input[dir=ltr]{text-align:left}.aform select{font-family:var(--dv)}
+.aform button,.alist button{font:inherit;font-size:15px;border-radius:10px;padding:4px 16px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--teal)}
+.aform button{margin-top:6px;background:linear-gradient(135deg,#3B82F6,#1746A2);color:#fff;border:0;font-weight:700;font-size:17px;padding:6px 16px}
+.alist{list-style:none;padding:0;display:grid;gap:8px}
+.alist li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--paper)}
+.alist li.off{opacity:.6}.alist .who{min-width:0}.alist .who b{display:block;font-size:17px}.alist .who span{display:block;font:14px system-ui,sans-serif;color:var(--mute);direction:ltr;text-align:right;overflow-wrap:anywhere}
+.alist .act{display:flex;gap:8px;align-items:center}.pill{font-size:13px;border-radius:99px;padding:0 12px;background:#E3F5E8;color:#17663A}.off .pill{background:#FDE7E7;color:#B42318}
+.tlist .fb{display:block;font-style:normal;margin-top:6px;padding:4px 12px;border-radius:10px;background:#FFF8E6;border:1px dashed #E0A93B;font-size:15px;color:var(--ink)}
+.pprog[hidden]{display:none}.fstu .cnt,#pCount{direction:ltr;unicode-bidi:isolate}
+.flist{display:grid;gap:10px}
+.fstu{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 16px;box-shadow:0 6px 18px rgba(16,45,110,.06)}
+.fstu summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;list-style:none}
+.fstu summary::-webkit-details-marker{display:none}
+.fstu .who b{display:block;font-size:18px;color:var(--navy)}.fstu .who span{display:block;font:14px system-ui,sans-serif;color:var(--mute);direction:ltr;text-align:right;overflow-wrap:anywhere}
+.fstu .cnt{font:700 16px system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#3B82F6,#1746A2);border-radius:99px;padding:4px 14px;white-space:nowrap}
+.ftask{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:8px}
+.fth{display:flex;justify-content:space-between;align-items:center;gap:10px}.fth b{font-size:17px}
+.ftask.off .pill{background:#FDE7E7;color:#B42318}
+.ftask textarea{font:inherit;font-size:16px;line-height:1.9;border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;width:100%;resize:vertical}
+.ftask button{font:inherit;font-size:15px;justify-self:start;border-radius:10px;padding:4px 16px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--teal)}
+.tlist .lockd{background:#EEF0F4;border-color:#DADFE8;cursor:not-allowed;filter:grayscale(1);opacity:.75}.tlist .lockd b,.tlist .lockd b::before{color:#7A8494}.tlist .lockd small{color:#8A93A3}
+.tlist .done{background:#EEF6FF;border-color:#BFD8FF}.tlist .done b{text-decoration:line-through;color:var(--mute)}
+</style>
+<script>
+(function(){
+var URL_='https://twfwiggurphdpflzsnrp.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR3ZndpZ2d1cnBoZHBmbHpzbnJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNzkzMDksImV4cCI6MjExMTk1NTMwOX0.hs5JDEI48uzfN_jioRqznZLT973nDnwmNXHn-KUMrp0';
+var $=function(i){return document.getElementById(i)};
+function rpc(fn,args){return fetch(URL_+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(args)}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})}
+function store(v){try{if(v)localStorage.setItem('raagu_token',v);else localStorage.removeItem('raagu_token');localStorage.removeItem('raagu_email')}catch(e){}}
+function stored(){try{return localStorage.getItem('raagu_token')}catch(e){return null}}
+var tok=null;
+var RK=['alafasy','maher','ghamdi'],curTab=null;
+function taskItem(t,locked,frozen){var li=document.createElement('li'),lb=document.createElement('label'),cb=document.createElement('input'),tx=document.createElement('span'),b=document.createElement('b');
+ cb.type='checkbox';cb.checked=!!t.done;if(t.done)lb.className='done';
+ if(locked){lb.className='lockd';cb.disabled=true;b.textContent='ލޮކްވެފައި';tx.appendChild(b);var hn=document.createElement('small');hn.textContent=t.alocked?'މި މަސައްކަތް އެޑްމިން ލޮކްކޮށްފައި':'ކުރީ މަސައްކަތް ނިންމުމުން ހުޅުވޭނެ';tx.appendChild(hn);lb.appendChild(cb);lb.appendChild(tx);li.appendChild(lb);return li}
+ if(frozen)cb.disabled=true;
+ b.textContent=t.title;tx.appendChild(b);if(t.details){var sm=document.createElement('small');sm.textContent=t.details;tx.appendChild(sm)}
+ var hasFb=!!(t.feedback||t.rating);if(t.rating){var rs=document.createElement('em');rs.className='fb rate';rs.setAttribute('aria-label','ރޭޓިންގ '+t.rating+' / 5');rs.textContent='★★★★★'.slice(0,t.rating)+'☆☆☆☆☆'.slice(0,5-t.rating);tx.appendChild(rs)}
+ if(t.feedback){var fb=document.createElement('em');fb.className='fb';fb.textContent='ފެސިލިޓޭޓަރުގެ ކޮމެންޓް: '+t.feedback;tx.appendChild(fb)}
+ cb.addEventListener('change',function(){cb.disabled=true;$('pErr').textContent='';rpc('raagu_set_task',{p_token:tok,p_task_id:t.id,p_done:cb.checked,p_as:viewAs}).then(function(r){if(r&&r.ok)render(r);else throw 0}).catch(function(){cb.checked=!cb.checked;cb.disabled=false;$('pErr').textContent='ބަދަލު ސޭވެއް ނުކުރެވުނު. އަލުން މަސައްކަތްކުރައްވާ.'})});
+ lb.appendChild(cb);lb.appendChild(tx);li.appendChild(lb);
+ var ta=taskAudio(t);if(ta)li.appendChild(ta);
+ if(hasFb){var rw=document.createElement('div'),ra=document.createElement('textarea'),rb=document.createElement('button');rw.className='rep';ra.rows=2;ra.maxLength=2000;ra.value=t.reply||'';ra.placeholder='ކޮމެންޓަށް ޖަވާބު';ra.setAttribute('aria-label','ކޮމެންޓަށް ޖަވާބު');rb.type='button';rb.textContent=t.reply?'ޖަވާބު ބަދަލުކުރޭ':'ޖަވާބު ފޮނުވާ';
+  rb.addEventListener('click',function(){rb.disabled=true;$('pErr').textContent='';rpc('raagu_set_reply',{p_token:tok,p_task_id:t.id,p_text:ra.value,p_as:viewAs}).then(function(r){if(r&&r.ok)render(r);else throw 0}).catch(function(){rb.disabled=false;$('pErr').textContent='ޖަވާބު ސޭވެއް ނުކުރެވުނު. އަލުން މަސައްކަތްކުރައްވާ.'})});rw.appendChild(ra);rw.appendChild(rb);li.appendChild(rw)}
+ return li}
+var AYDIR={alafasy:'Alafasy_128kbps',maher:'MaherAlMuaiqly128kbps',ghamdi:'Ghamadi_40kbps'};
+function taskAudio(t){var dir=AYDIR[t.section],n=t.ayah_to;if(!dir||n==null)return null;var rep=t.repeats||1,w=document.createElement('div'),cap=document.createElement('span'),cnt=document.createElement('b'),au=document.createElement('audio'),list=[],i=1,k=0,r=0;w.className='tau';au.controls=true;au.preload='none';
+ function show(){cnt.textContent=rep>1?(r+1)+' / '+rep:''}
+ if(n===0){var src=document.querySelector('#'+t.section+' audio');if(!src)return null;au.innerHTML=src.innerHTML;cap.textContent='ސޫރަތުލްފާތިޙާ'}
+ else{for(;i<=n;i++)list.push('https://everyayah.com/data/'+dir+'/00100'+i+'.mp3');cap.textContent=n===1?'އާޔަތް 1':'އާޔަތް 1 އިން '+n+' އަށް';au.src=list[0]}
+ if(rep>1)cap.textContent+=' · '+rep+' ފަހަރު';
+ au.addEventListener('ended',function(){k++;if(list.length&&k<list.length){au.src=list[k];au.play();return}
+  k=0;r++;var more=r<rep;if(!more)r=0;show();if(list.length)au.src=list[0];else au.currentTime=0;if(more)au.play()});
+ show();cap.appendChild(cnt);w.appendChild(cap);w.appendChild(au);return w}
+function groupItems(g,arr){if(g==='other')return arr.map(function(t){return taskItem(t,!!t.alocked)});
+ return arr.map(function(t,i){var locked=i>0&&!arr[i-1].done,frozen=false;return function(){return taskItem(t,!!t.alocked||(locked&&!t.done),frozen)}}).map(function(f){return f()})}
+function render(d){if(d.hidden)applyHidden(d.hidden);$('pName').textContent=d.name||d.email;$('userChip').textContent=d.name||d.email;$('pEmail').textContent=d.email;
+ var ul=$('pTasks');ul.textContent='';var n=0,groups={},order=[];
+ document.querySelectorAll('.rtask').forEach(function(x){x.hidden=true;x.querySelector('ul').textContent=''});
+ d.tasks.forEach(function(t){if(t.done)n++;var g=RK.indexOf(t.section)>=0?t.section:'other';if(!groups[g]){groups[g]=[]}groups[g].push(t);
+});
+ RK.forEach(function(g){if(!groups[g])return;var sl=document.querySelector('.rtask[data-sec="'+g+'"]');if(sl){sl.hidden=false;groupItems(g,groups[g]).forEach(function(li){sl.querySelector('ul').appendChild(li)})}});
+ RK.concat(['other']).forEach(function(g){if(groups[g])order.push(g)});
+ if(order.indexOf(curTab)<0)curTab=order[0]||null;
+ var tb=$('pTabs');tb.textContent='';
+ if(order.length>1||(order.length===1&&order[0]!=='other')){order.forEach(function(g){var bt=document.createElement('button'),lb=document.createElement('b'),ct=document.createElement('span');
+  bt.type='button';bt.setAttribute('role','tab');bt.setAttribute('aria-selected',g===curTab?'true':'false');
+  lb.textContent=g==='other'?'އެހެނިހެން':'ރާގު '+(RK.indexOf(g)+1);ct.textContent=groups[g].filter(function(t){return t.done}).length+' / '+groups[g].length;
+  bt.appendChild(lb);bt.appendChild(ct);bt.addEventListener('click',function(){curTab=g;render(d)});tb.appendChild(bt)})}
+ if(curTab)groupItems(curTab,groups[curTab]||[]).forEach(function(li){ul.appendChild(li)});
+ var stu=!d.role||d.role==='student';document.querySelector('.pprog').hidden=!stu;$('pTasksH').hidden=!stu;
+ $('pEmpty').hidden=!stu||d.tasks.length>0;
+ $('pCount').textContent=d.tasks.length?(n+' / '+d.tasks.length):'';
+ $('pBar').style.width=d.tasks.length?(100*n/d.tasks.length)+'%':'0'}
+
+function openRaagu(k,scroll){document.querySelectorAll('.rpanel').forEach(function(p){p.classList.toggle('open',p.dataset.k===k)});
+ document.querySelectorAll('.rc a').forEach(function(b){b.setAttribute('aria-expanded',b.dataset.k===k?'true':'false')});
+ if(k&&scroll){var e=document.getElementById(scroll===true?'panel-'+k:scroll);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}}
+document.querySelectorAll('.rtab').forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-expanded')==='true';openRaagu(on?null:b.dataset.k,on?false:true)})});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var k=a.getAttribute('href').slice(1);
+ if(document.body.classList.contains('locked')){if(RK.indexOf(k)>=0){e.preventDefault();var pv=document.getElementById('pre-'+k);if(pv)pv.scrollIntoView({behavior:'smooth',block:'start'})}else if(LOCKED.indexOf(k)>=0){e.preventDefault();showGate(true)}return}
+ e.preventDefault();if(RK.indexOf(k)>=0)show('panel-'+k);else if(k==='evolution')show('panel-alafasy');else show(k)});
+var VIEWS=['home','profile','fac','admin','steps','fatihah','kandari','compare','practice','panel-alafasy','panel-maher','panel-ghamdi'],
+ VT={profile:'ޕްރޮފައިލް',fac:'ދަރިވަރުންގެ ޕްރޮގްރެސް',admin:'އެޑްމިން',steps:'ފިޔަވަޅުތައް',fatihah:'ސޫރަތުލްފާތިޙާ',kandari:'ފަހުދު އަލްކަންދަރީ',compare:'ތިން ރާގު އަޅާކިޔުން',practice:'ގޭގައި ފަރިތަކުރުން','panel-alafasy':'ރާގު 1','panel-maher':'ރާގު 2','panel-ghamdi':'ރާގު 3'};
+function show(v){var e=document.getElementById(v);if(!e||e.hidden)v='home';
+ if(v.indexOf('panel-')===0){var cd=document.querySelector('.rc a[data-k="'+v.slice(6)+'"]');if(cd&&cd.hidden)v='home'}
+ VIEWS.forEach(function(id){var x=document.getElementById(id);if(x){x.classList.toggle('vhide',id!==v);if(x.classList.contains('rpanel'))x.classList.toggle('open',id===v)}});
+ document.querySelectorAll('.rc a').forEach(function(b){b.setAttribute('aria-expanded','false')});
+ document.body.dataset.view=v;var ip=v.indexOf('panel-')===0;$('viewTitle').textContent=ip?'':(VT[v]||'');$('rtabs').hidden=!ip;if(ip){$('rtabs').firstChild.textContent=VT[v];var rt=document.querySelector('#'+v+' .rtask');$('rtabs').lastChild.hidden=!rt||rt.hidden;rtab('info')}window.scrollTo(0,0)}
+function rtab(t){var p=document.getElementById(document.body.dataset.view);if(!p||!p.classList.contains('rpanel'))return;p.classList.toggle('tt',t==='tasks');[].forEach.call($('rtabs').children,function(b){b.classList.toggle('on',b.dataset.t===t)});var d=p.querySelector('.rmore');if(d)d.open=true;if(t==='tasks')p.querySelectorAll('audio,video').forEach(function(m){try{m.pause()}catch(e){}});window.scrollTo(0,0)}
+$('rtabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)rtab(b.dataset.t)});
+$('backBtn').addEventListener('click',function(){show('home')});
+function stopMedia(ex){document.querySelectorAll('audio,video').forEach(function(m){if(m!==ex&&!m.paused){try{m.pause()}catch(e){}}});document.querySelectorAll('iframe[src*="youtube"]').forEach(function(f){try{f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*')}catch(e){}})}
+document.addEventListener('click',function(e){var t=e.target;stopMedia(t&&t.closest?t.closest('audio,video'):null)},true);
+document.addEventListener('play',function(e){stopMedia(e.target)},true);
+document.querySelectorAll('.rpanel').forEach(function(p){var rec=p.querySelector('.rec'),rt=p.querySelector('.rtask'),dt=document.createElement('details'),sm=document.createElement('summary');dt.className='rmore';sm.textContent='ރާގު ދަސްކުރާނެ ގޮތުގެ ތަފްޞީލު';dt.appendChild(sm);
+ [].slice.call(rec.children).forEach(function(c){if(!c.classList.contains('rh'))dt.appendChild(c)});
+ var ev=p.querySelector('#evolution');if(ev)dt.appendChild(ev);p.appendChild(rt);p.appendChild(dt)});
+function showGate(o){document.body.classList.toggle('show-gate',o);if(o){$('gateMsg').textContent='';setTimeout(function(){$('gateEmail').focus()},50)}}
+$('loginBtn').addEventListener('click',function(){showGate(true)});$('loginBtn2').addEventListener('click',function(){showGate(true)});$('gateClose').addEventListener('click',function(){showGate(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')showGate(false)});
+var LOCKED=['steps','fatihah','profile','raagu','kandari','compare','practice','alafasy','maher','ghamdi','evolution'];
+var viewAs=null;try{viewAs=localStorage.getItem('raagu_as')||null}catch(e){}
+function setAs(v){viewAs=v||null;try{if(viewAs)localStorage.setItem('raagu_as',viewAs);else localStorage.removeItem('raagu_as')}catch(e){}}
+function enter(d,t,keep){tok=t;store(t);render(d);applyHidden(d.hidden);document.body.classList.remove('locked');document.body.classList.add('app');show(keep||'home');showGate(false);var real=d.real_role||d.role;if(real!=='admin')setAs(null);$('viewAs').hidden=real!=='admin';[].forEach.call($('viewAs').querySelectorAll('button'),function(b){b.classList.toggle('on',(b.dataset.as||'admin')===d.role)});var ad=d.role==='admin',sf=ad||d.role==='facilitator';$('admin').hidden=!ad;$('navAdmin').hidden=!ad;if(ad)arpc('raagu_admin_list',{});$('fac').hidden=!sf;$('navFac').hidden=!sf;if(sf)frpc('raagu_fac_list',{})}
+function frpc(fn,args,okMsg){args.p_token=tok;$('fMsg').textContent='';return rpc(fn,args).then(function(r){if(r&&r.ok){frender(r);if(okMsg)$('fMsg').textContent=okMsg;return true}$('fMsg').textContent=(r&&r.invalid)?'ޖެއްސެވި މަޢުލޫމާތު ރަނގަޅެއް ނޫން.':'މި ކަން ކުރުމުގެ ހުއްދައެއް ނެތް.';return false}).catch(function(){$('fMsg').textContent='ގުޅުމުގައި މައްސަލައެއް ދިމާވެއްޖެ. އަލުން މަސައްކަތްކުރައްވާ.';return false})}
+var fOpen={};
+function frender(r){var box=$('fList');box.textContent='';$('fEmpty').hidden=r.students.length>0;
+ r.students.forEach(function(st){var n=st.tasks.filter(function(t){return t.done}).length,dt=el('details',null,'fstu'),sm=el('summary'),w=el('span',null,'who');
+  dt.open=!!fOpen[st.email];dt.addEventListener('toggle',function(){fOpen[st.email]=dt.open});
+  w.appendChild(el('b',st.name||st.email));w.appendChild(el('span',st.email));sm.appendChild(w);sm.appendChild(el('span',n+' / '+st.tasks.length,'cnt'));dt.appendChild(sm);
+  if(!st.tasks.length)dt.appendChild(el('p','އަދި މަސައްކަތެއް ހަމަޖައްސާފައެއް ނެތް.','muted'));
+  st.tasks.forEach(function(t){var row=el('div',null,'ftask'+(t.done?'':' off')),hd=el('div',null,'fth'),ta=document.createElement('textarea'),bt=el('button','ސޭވްކުރޭ'),rt=t.rating||0,sr=el('div',null,'stars');
+   hd.appendChild(el('b',(t.section?t.section+': ':'')+t.title));hd.appendChild(el('span',t.done?'ނިމިފައި':'ނުނިމޭ','pill'));row.appendChild(hd);
+   sr.setAttribute('role','group');sr.setAttribute('aria-label','ރޭޓިންގ');[1,2,3,4,5].forEach(function(k){var sb=el('button','★');sb.type='button';sb.setAttribute('aria-label',k+' / 5');sb.addEventListener('click',function(){rt=(rt===k?0:k);paint()});sr.appendChild(sb)});function paint(){[].forEach.call(sr.children,function(c,i){c.classList.toggle('on',i<rt)})}paint();row.appendChild(sr);
+   ta.rows=2;ta.maxLength=2000;ta.value=t.feedback||'';ta.id='fb-'+st.email+'-'+t.id;ta.setAttribute('aria-label','ކޮމެންޓް');ta.placeholder='ކޮމެންޓް';
+   bt.type='button';bt.addEventListener('click',function(){bt.disabled=true;frpc('raagu_fac_rate',{p_email:st.email,p_task_id:t.id,p_text:ta.value,p_rating:rt||null},'ސޭވްކުރެވިއްޖެ.').then(function(){bt.disabled=false})});
+   row.appendChild(ta);row.appendChild(bt);if(t.reply){var rp=el('p',null,'frep');rp.appendChild(el('b','ދަރިވަރުގެ ޖަވާބު: '));rp.appendChild(document.createTextNode(t.reply));row.appendChild(rp)}dt.appendChild(row)});
+  box.appendChild(dt)})}
+function el(tag,txt,cls){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function arpc(fn,args,okMsg){args.p_token=tok;$('aMsg').textContent='';return rpc(fn,args).then(function(r){if(r&&r.ok){if(r.students)arender(r);if(okMsg)$('aMsg').textContent=okMsg;return true}$('aMsg').textContent=(r&&r.exists)?'މި ނަމުގައި އެކައުންޓެއް އެބައޮތް. އީމެއިލް އެޑްރެހެއް ޖައްސަވާ، ނުވަތަ ނަން ތަފާތުކުރައްވާ.':(r&&r.invalid)?'ޖެއްސެވި މަޢުލޫމާތު ރަނގަޅެއް ނޫން.':'މި ކަން ކުރުމުގެ ހުއްދައެއް ނެތް.';return false}).catch(function(){$('aMsg').textContent='ގުޅުމުގައި މައްސަލައެއް ދިމާވެއްޖެ. އަލުން މަސައްކަތްކުރައްވާ.';return false})}
+function arender(r){var ul=$('aStudents'),fl=$('aFacs'),ns=0,nf=0;ul.textContent='';fl.textContent='';
+ r.students.forEach(function(st){var li=el('li',null,st.active?'':'off'),w=el('div',null,'who'),ac=el('div',null,'act');
+  var fc=st.role==='facilitator';if(fc)nf++;else ns++;w.appendChild(el('b',st.name||st.email));w.appendChild(el('span',st.email+(fc?'':'  ·  '+(st.id_card||''))));if(!fc)w.appendChild(el('span',st.done+' / '+st.total));
+  ac.appendChild(el('span',st.active?'އެކްޓިވް':'ލޮކްކޮށްފައި','pill'));
+  var bt=el('button',st.active?'އެކައުންޓް ލޮކްކުރޭ':'އެކްޓިވްކުރޭ');bt.type='button';bt.addEventListener('click',function(){bt.disabled=true;arpc('raagu_admin_set_active',{p_email:st.email,p_active:!st.active})});ac.appendChild(bt);
+  var pb=el('button','ޕާސްވޯޑު ބަދަލުކުރޭ');pb.type='button';ac.appendChild(pb);
+  var pf=el('div',null,'pwrow'),pi=document.createElement('input'),ps=el('button','ސޭވްކުރޭ');pf.hidden=true;pi.type='text';pi.dir='ltr';pi.autocomplete='off';pi.placeholder=fc?'އާ ޕާސްވޯޑު (8+)':'އާ ޕާސްވޯޑު / އައިޑީ ނަންބަރު';ps.type='button';pf.appendChild(pi);pf.appendChild(ps);
+  pb.addEventListener('click',function(){pf.hidden=!pf.hidden;if(!pf.hidden)pi.focus()});
+  ps.addEventListener('click',function(){var v=pi.value.trim();if(!v||(fc&&v.length<8)){$('aMsg').textContent='ޖެއްސެވި މަޢުލޫމާތު ރަނގަޅެއް ނޫން.';return}ps.disabled=true;arpc('raagu_admin_set_user_password',{p_email:st.email,p_new:v},'ޕާސްވޯޑު ބަދަލުކުރެވިއްޖެ.').then(function(){ps.disabled=false})});
+  li.appendChild(w);li.appendChild(ac);li.appendChild(pf);(fc?fl:ul).appendChild(li);});
+ $('aStuEmpty').hidden=ns>0;$('aStuCount').textContent=ns?'('+ns+')':'';$('aFacEmpty').hidden=nf>0;$('aFacCount').textContent=nf?'('+nf+')':'';
+ var tl=$('aTasks');tl.textContent='';
+ r.tasks.forEach(function(t){var li=el('li',null,t.visible?'':'off'),w=el('div',null,'who'),ac=el('div',null,'act');
+  w.appendChild(el('b',(t.section?t.section+': ':'')+t.title));if(t.details)w.appendChild(el('span',t.details));w.appendChild(el('span',t.student_email||'ހުރިހާ ދަރިވަރުންނަށް'));
+  ac.appendChild(el('span',t.visible?'ފެންނަ':'ފޮރުވާފައި','pill'));
+  var bt=el('button',t.visible?'ފޮރުވާ':'ދައްކާ');bt.type='button';bt.addEventListener('click',function(){bt.disabled=true;arpc('raagu_admin_set_task_visible',{p_task_id:t.id,p_visible:!t.visible})});ac.appendChild(bt);
+  if(t.locked)ac.appendChild(el('span','ލޮކްކޮށްފައި','pill'));var lk=el('button',t.locked?'އަންލޮކްކުރޭ':'ލޮކްކުރޭ');lk.type='button';lk.addEventListener('click',function(){lk.disabled=true;arpc('raagu_admin_set_task_locked',{p_task_id:t.id,p_locked:!t.locked})});ac.appendChild(lk);
+  li.appendChild(w);li.appendChild(ac);tl.appendChild(li)});
+ $('aTaskEmpty').hidden=r.tasks.length>0;
+ var sl=$('aSections');sl.textContent='';
+ (r.sections||[]).forEach(function(c){var li=el('li',null,c.visible?'':'off'),w=el('div',null,'who'),ac=el('div',null,'act');
+  w.appendChild(el('b',c.title));ac.appendChild(el('span',c.visible?'ފެންނަ':'ފޮރުވާފައި','pill'));
+  var bt=el('button',c.visible?'ފޮރުވާ':'ދައްކާ');bt.type='button';bt.addEventListener('click',function(){bt.disabled=true;arpc('raagu_admin_set_section_visible',{p_key:c.key,p_visible:!c.visible})});ac.appendChild(bt);
+  li.appendChild(w);li.appendChild(ac);sl.appendChild(li)})}
+var SECS=['steps','fatihah','alafasy','evolution','kandari','maher','ghamdi','compare','practice'];
+function applyHidden(h){h=h||[];SECS.forEach(function(k){var off=h.indexOf(k)>=0,e=document.getElementById(k);if(e)e.hidden=off;
+ document.querySelectorAll('a[href="#'+k+'"]').forEach(function(a){a.hidden=off;a.style.display=off?'none':''});
+ var tb=document.querySelector('.rtab[data-k="'+k+'"]');if(tb){tb.hidden=off;var pn=document.getElementById('panel-'+k);if(off&&pn)pn.classList.remove('open')}});
+ var any=RK.some(function(k){return h.indexOf(k)<0});var rg=document.getElementById('raagu');if(rg)rg.hidden=!any;document.querySelectorAll('a[href="#raagu"]').forEach(function(a){a.style.display=any?'':'none'})}
+$('aStuForm').addEventListener('submit',function(e){e.preventDefault();arpc('raagu_admin_save_student',{p_email:$('aEmail').value,p_name:$('aName').value,p_id:$('aId').value,p_active:true,p_role:'student'},'ދަރިވަރު އިތުރުކުރެވިއްޖެ.').then(function(ok){if(ok)e.target.reset()})});
+$('aFacForm').addEventListener('submit',function(e){e.preventDefault();arpc('raagu_admin_save_student',{p_email:$('fEmail').value,p_name:$('fName').value,p_id:$('fPw').value,p_active:true,p_role:'facilitator'},'ފެސިލިޓޭޓަރު އިތުރުކުރެވިއްޖެ.').then(function(ok){if(ok)e.target.reset()})});
+$('aPwForm').addEventListener('submit',function(e){e.preventDefault();arpc('raagu_admin_set_password',{p_new:$('aPw').value},'ޕާސްވޯޑު ބަދަލުކުރެވިއްޖެ.').then(function(ok){if(ok)$('aPw').value=''})});
+function lock(){applyHidden([]);openRaagu(null,false);document.body.classList.remove('app');delete document.body.dataset.view;VIEWS.forEach(function(id){var x=document.getElementById(id);if(x)x.classList.remove('vhide')});$('admin').hidden=true;$('navAdmin').hidden=true;$('fac').hidden=true;$('navFac').hidden=true;$('viewAs').hidden=true;setAs(null);$('fList').textContent='';tok=null;store(null);document.body.classList.add('locked');$('gateEmail').value='';$('gateId').value='';window.scrollTo(0,0)}
+$('gateForm').addEventListener('submit',function(e){e.preventDefault();var btn=$('gateBtn'),msg=$('gateMsg'),em=$('gateEmail').value.trim(),id=$('gateId').value.trim();
+ if(!em||!id){msg.textContent='ޔޫޒަރނޭމާއި ޕާސްވޯޑު ޖައްސަވާ.';return}
+ btn.disabled=true;msg.textContent='';
+ rpc('raagu_login',{p_email:em,p_id:id}).then(function(d){btn.disabled=false;
+  if(d&&d.ok){enter(d,d.token)}else if(d&&d.locked){msg.textContent='ގިނަ ފަހަރު ގޯސްކޮށް ޖެއްސެވުމުގެ ސަބަބުން 15 މިނެޓަށް ހުއްޓުވިފައި.'}else{msg.textContent='ޔޫޒަރނޭމް ނުވަތަ ޕާސްވޯޑު ރަނގަޅެއް ނޫން.'}})
+ .catch(function(){btn.disabled=false;msg.textContent='ގުޅުމުގައި މައްސަލައެއް ދިމާވެއްޖެ. އަލުން މަސައްކަތްކުރައްވާ.'})});
+$('logoutBtn').addEventListener('click',function(){var t=tok;lock();if(t)rpc('raagu_logout',{p_token:t}).catch(function(){})});
+$('viewAs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!tok)return;var v=b.dataset.as||null,t=tok;rpc('raagu_profile',{p_token:t,p_as:v}).then(function(d){if(d&&d.ok){setAs(v);enter(d,t,'profile')}}).catch(function(){})});
+var s0=stored();if(s0)rpc('raagu_profile',{p_token:s0,p_as:viewAs}).then(function(d){if(d&&d.ok)enter(d,s0);else store(null)}).catch(function(){});
+})();
 </script>
 </body></html>
