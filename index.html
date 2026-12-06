@@ -383,7 +383,7 @@ function taskAudio(t){var dir=AYDIR[t.section],n=t.ayah_to;if(!dir||n==null)retu
   k=0;r++;var more=r<rep;if(!more)r=0;show();if(list.length)au.src=list[0];else au.currentTime=0;if(more)au.play()});
  show();cap.appendChild(cnt);w.appendChild(cap);w.appendChild(au);return w}
 function groupItems(g,arr){if(g==='other')return arr.map(function(t){return taskItem(t,!!t.alocked)});
- return arr.map(function(t,i){var locked=i>0&&!arr[i-1].done,frozen=!!t.done&&i<arr.length-1&&!!arr[i+1].done;return function(){return taskItem(t,!!t.alocked||(locked&&!t.done),frozen)}}).map(function(f){return f()})}
+ return arr.map(function(t,i){var locked=i>0&&!arr[i-1].done,frozen=false;return function(){return taskItem(t,!!t.alocked||(locked&&!t.done),frozen)}}).map(function(f){return f()})}
 function render(d){if(d.hidden)applyHidden(d.hidden);$('pName').textContent=d.name||d.email;$('userChip').textContent=d.name||d.email;$('pEmail').textContent=d.email;
  var ul=$('pTasks');ul.textContent='';var n=0,groups={},order=[];
  document.querySelectorAll('.rtask').forEach(function(x){x.hidden=true;x.querySelector('ul').textContent=''});
