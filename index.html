@@ -433,8 +433,8 @@ function arpc(fn,args,okMsg){args.p_token=tok;$('aMsg').textContent='';return rp
 function arender(r){var ul=$('aStudents');ul.textContent='';
  r.students.forEach(function(st){var li=el('li',null,st.active?'':'off'),w=el('div',null,'who'),ac=el('div',null,'act');
   var fc=st.role==='facilitator';w.appendChild(el('b',(st.name||st.email)+(fc?' (ފެސިލިޓޭޓަރު)':'')));w.appendChild(el('span',st.email+(fc?'':'  ·  '+(st.id_card||''))));if(!fc)w.appendChild(el('span',st.done+' / '+st.total));
-  ac.appendChild(el('span',st.active?'ހުއްދަދީފައި':'ހުއްޓުވާފައި','pill'));
-  var bt=el('button',st.active?'ހުއްޓުވާ':'ހުއްދަދޭ');bt.type='button';bt.addEventListener('click',function(){bt.disabled=true;arpc('raagu_admin_set_active',{p_email:st.email,p_active:!st.active})});ac.appendChild(bt);
+  ac.appendChild(el('span',st.active?'އެކްޓިވް':'ލޮކްކޮށްފައި','pill'));
+  var bt=el('button',st.active?'އެކައުންޓް ލޮކްކުރޭ':'އެކްޓިވްކުރޭ');bt.type='button';bt.addEventListener('click',function(){bt.disabled=true;arpc('raagu_admin_set_active',{p_email:st.email,p_active:!st.active})});ac.appendChild(bt);
   var pb=el('button','ޕާސްވޯޑު ބަދަލުކުރޭ');pb.type='button';ac.appendChild(pb);
   var pf=el('div',null,'pwrow'),pi=document.createElement('input'),ps=el('button','ސޭވްކުރޭ');pf.hidden=true;pi.type='text';pi.dir='ltr';pi.autocomplete='off';pi.placeholder=fc?'އާ ޕާސްވޯޑު (8+)':'އާ ޕާސްވޯޑު / އައިޑީ ނަންބަރު';ps.type='button';pf.appendChild(pi);pf.appendChild(ps);
   pb.addEventListener('click',function(){pf.hidden=!pf.hidden;if(!pf.hidden)pi.focus()});
