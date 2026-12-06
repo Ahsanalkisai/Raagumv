@@ -17,7 +17,8 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 <button type="button" class="gx" id="gateClose" aria-label="ލޮގިން ފޮތި ލައްޕާ">×</button>
 <p class="gk">ޤުރްއާން ތިލާވަތުގެ ޢަމަލީ ވޯކްޝޮޕް</p>
 <h1>ރާގަށް ކިޔެވުން</h1>
-<input id="gateEmail" aria-label="އީމެއިލް އެޑްރެސް" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com" required>
+<label for="gateEmail">ޔޫޒަރނޭމް <small>(އީމެއިލް ނުވަތަ ނަން)</small></label>
+<input id="gateEmail" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" dir="auto" required>
 <label for="gateId">ޕާސްވޯޑު</label>
 <input id="gateId" type="password" autocomplete="current-password" autocapitalize="characters" dir="ltr" placeholder="A000000" required>
 <button id="gateBtn" type="submit">ލޮގިން</button>
@@ -125,7 +126,7 @@ a{color:inherit}h1,h2,h3,h4{text-wrap:balance;line-height:1.7}
 <p class="muted" id="aMsg" role="alert"></p>
 <div class="acard"><h3>ދަރިވަރުން <span id="aStuCount"></span></h3>
 <form id="aStuForm" class="aform" novalidate>
-<label for="aEmail">އީމެއިލް އެޑްރެސް</label><input id="aEmail" type="email" dir="ltr" autocomplete="off" required>
+<label for="aEmail">އީމެއިލް އެޑްރެސް <small>(ނުޖައްސަވާ ނަމަ ޔޫޒަރނޭމަކަށް ވާނީ ނަން)</small></label><input id="aEmail" type="email" dir="ltr" autocomplete="off">
 <label for="aName">ނަން</label><input id="aName" type="text" autocomplete="off">
 <label for="aId">ޕާސްވޯޑު (އައިޑީ ކާޑު ނަންބަރު)</label><input id="aId" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" required>
 <button type="submit">ދަރިވަރު އިތުރުކުރޭ</button></form>
@@ -436,7 +437,7 @@ function frender(r){var box=$('fList');box.textContent='';$('fEmpty').hidden=r.s
    row.appendChild(ta);row.appendChild(bt);if(t.reply){var rp=el('p',null,'frep');rp.appendChild(el('b','ދަރިވަރުގެ ޖަވާބު: '));rp.appendChild(document.createTextNode(t.reply));row.appendChild(rp)}dt.appendChild(row)});
   box.appendChild(dt)})}
 function el(tag,txt,cls){var e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
-function arpc(fn,args,okMsg){args.p_token=tok;$('aMsg').textContent='';return rpc(fn,args).then(function(r){if(r&&r.ok){if(r.students)arender(r);if(okMsg)$('aMsg').textContent=okMsg;return true}$('aMsg').textContent=(r&&r.invalid)?'ޖެއްސެވި މަޢުލޫމާތު ރަނގަޅެއް ނޫން.':'މި ކަން ކުރުމުގެ ހުއްދައެއް ނެތް.';return false}).catch(function(){$('aMsg').textContent='ގުޅުމުގައި މައްސަލައެއް ދިމާވެއްޖެ. އަލުން މަސައްކަތްކުރައްވާ.';return false})}
+function arpc(fn,args,okMsg){args.p_token=tok;$('aMsg').textContent='';return rpc(fn,args).then(function(r){if(r&&r.ok){if(r.students)arender(r);if(okMsg)$('aMsg').textContent=okMsg;return true}$('aMsg').textContent=(r&&r.exists)?'މި ނަމުގައި އެކައުންޓެއް އެބައޮތް. އީމެއިލް އެޑްރެހެއް ޖައްސަވާ، ނުވަތަ ނަން ތަފާތުކުރައްވާ.':(r&&r.invalid)?'ޖެއްސެވި މަޢުލޫމާތު ރަނގަޅެއް ނޫން.':'މި ކަން ކުރުމުގެ ހުއްދައެއް ނެތް.';return false}).catch(function(){$('aMsg').textContent='ގުޅުމުގައި މައްސަލައެއް ދިމާވެއްޖެ. އަލުން މަސައްކަތްކުރައްވާ.';return false})}
 function arender(r){var ul=$('aStudents'),fl=$('aFacs'),ns=0,nf=0;ul.textContent='';fl.textContent='';
  r.students.forEach(function(st){var li=el('li',null,st.active?'':'off'),w=el('div',null,'who'),ac=el('div',null,'act');
   var fc=st.role==='facilitator';if(fc)nf++;else ns++;w.appendChild(el('b',st.name||st.email));w.appendChild(el('span',st.email+(fc?'':'  ·  '+(st.id_card||''))));if(!fc)w.appendChild(el('span',st.done+' / '+st.total));
@@ -471,10 +472,10 @@ $('aFacForm').addEventListener('submit',function(e){e.preventDefault();arpc('raa
 $('aPwForm').addEventListener('submit',function(e){e.preventDefault();arpc('raagu_admin_set_password',{p_new:$('aPw').value},'ޕާސްވޯޑު ބަދަލުކުރެވިއްޖެ.').then(function(ok){if(ok)$('aPw').value=''})});
 function lock(){applyHidden([]);openRaagu(null,false);document.body.classList.remove('app');delete document.body.dataset.view;VIEWS.forEach(function(id){var x=document.getElementById(id);if(x)x.classList.remove('vhide')});$('admin').hidden=true;$('navAdmin').hidden=true;$('fac').hidden=true;$('navFac').hidden=true;$('viewAs').hidden=true;setAs(null);$('fList').textContent='';tok=null;store(null);document.body.classList.add('locked');$('gateEmail').value='';$('gateId').value='';window.scrollTo(0,0)}
 $('gateForm').addEventListener('submit',function(e){e.preventDefault();var btn=$('gateBtn'),msg=$('gateMsg'),em=$('gateEmail').value.trim(),id=$('gateId').value.trim();
- if(!em||!id){msg.textContent='އީމެއިލް އެޑްރެހާއި އައިޑީ ކާޑު ނަންބަރު ޖައްސަވާ.';return}
+ if(!em||!id){msg.textContent='ޔޫޒަރނޭމާއި ޕާސްވޯޑު ޖައްސަވާ.';return}
  btn.disabled=true;msg.textContent='';
  rpc('raagu_login',{p_email:em,p_id:id}).then(function(d){btn.disabled=false;
-  if(d&&d.ok){enter(d,d.token)}else if(d&&d.locked){msg.textContent='ގިނަ ފަހަރު ގޯސްކޮށް ޖެއްސެވުމުގެ ސަބަބުން 15 މިނެޓަށް ހުއްޓުވިފައި.'}else{msg.textContent='އީމެއިލް އެޑްރެސް ނުވަތަ އައިޑީ ކާޑު ނަންބަރު ރަނގަޅެއް ނޫން.'}})
+  if(d&&d.ok){enter(d,d.token)}else if(d&&d.locked){msg.textContent='ގިނަ ފަހަރު ގޯސްކޮށް ޖެއްސެވުމުގެ ސަބަބުން 15 މިނެޓަށް ހުއްޓުވިފައި.'}else{msg.textContent='ޔޫޒަރނޭމް ނުވަތަ ޕާސްވޯޑު ރަނގަޅެއް ނޫން.'}})
  .catch(function(){btn.disabled=false;msg.textContent='ގުޅުމުގައި މައްސަލައެއް ދިމާވެއްޖެ. އަލުން މަސައްކަތްކުރައްވާ.'})});
 $('logoutBtn').addEventListener('click',function(){var t=tok;lock();if(t)rpc('raagu_logout',{p_token:t}).catch(function(){})});
 $('viewAs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!tok)return;var v=b.dataset.as||null,t=tok;rpc('raagu_profile',{p_token:t,p_as:v}).then(function(d){if(d&&d.ok){setAs(v);enter(d,t,'profile')}}).catch(function(){})});
