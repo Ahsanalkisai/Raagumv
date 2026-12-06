@@ -284,6 +284,7 @@ body.app .vhide{display:none!important}
 body.app:not([data-view="home"]) #backbar{display:flex}
 #backBtn{width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);font:700 22px/1 system-ui,sans-serif;cursor:pointer}
 #viewTitle{font-size:19px;color:var(--navy)}
+.pwrow{display:flex;gap:8px;flex-basis:100%;width:100%;margin-top:8px}.pwrow[hidden]{display:none}.pwrow input{flex:1;min-width:0;font:16px system-ui,sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px}.pwrow button{font:inherit;font-size:15px;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:2px 16px;cursor:pointer}
 #gate .gbox h1,#gate .gbox .gk{text-align:center}
 body.locked #burger,body.locked #menu{display:none!important}
 #rtabs{display:flex;gap:8px;flex:1}#rtabs[hidden]{display:none}#rtabs button{flex:1;max-width:190px;font:inherit;font-size:18px;font-weight:700;background:#fff;color:var(--navy);border:1.5px solid var(--line);border-radius:12px;padding:4px 10px;cursor:pointer}#rtabs button.on{background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold);border-color:var(--navy)}#rtabs button[hidden]{display:none}
@@ -427,7 +428,11 @@ function arender(r){var ul=$('aStudents');ul.textContent='';
   var fc=st.role==='facilitator';w.appendChild(el('b',(st.name||st.email)+(fc?' (ފެސިލިޓޭޓަރު)':'')));w.appendChild(el('span',st.email+(fc?'':'  ·  '+(st.id_card||''))));if(!fc)w.appendChild(el('span',st.done+' / '+st.total));
   ac.appendChild(el('span',st.active?'ހުއްދަދީފައި':'ހުއްޓުވާފައި','pill'));
   var bt=el('button',st.active?'ހުއްޓުވާ':'ހުއްދަދޭ');bt.type='button';bt.addEventListener('click',function(){bt.disabled=true;arpc('raagu_admin_set_active',{p_email:st.email,p_active:!st.active})});ac.appendChild(bt);
-  li.appendChild(w);li.appendChild(ac);ul.appendChild(li);});
+  var pb=el('button','ޕާސްވޯޑު ބަދަލުކުރޭ');pb.type='button';ac.appendChild(pb);
+  var pf=el('div',null,'pwrow'),pi=document.createElement('input'),ps=el('button','ސޭވްކުރޭ');pf.hidden=true;pi.type='text';pi.dir='ltr';pi.autocomplete='off';pi.placeholder=fc?'އާ ޕާސްވޯޑު (8+)':'އާ ޕާސްވޯޑު / އައިޑީ ނަންބަރު';ps.type='button';pf.appendChild(pi);pf.appendChild(ps);
+  pb.addEventListener('click',function(){pf.hidden=!pf.hidden;if(!pf.hidden)pi.focus()});
+  ps.addEventListener('click',function(){var v=pi.value.trim();if(!v||(fc&&v.length<8)){$('aMsg').textContent='ޖެއްސެވި މަޢުލޫމާތު ރަނގަޅެއް ނޫން.';return}ps.disabled=true;arpc('raagu_admin_set_user_password',{p_email:st.email,p_new:v},'ޕާސްވޯޑު ބަދަލުކުރެވިއްޖެ.').then(function(){ps.disabled=false})});
+  li.appendChild(w);li.appendChild(ac);li.appendChild(pf);ul.appendChild(li);});
  $('aStuEmpty').hidden=r.students.length>0;$('aStuCount').textContent=r.students.length?'('+r.students.length+')':'';
  var tl=$('aTasks');tl.textContent='';
  r.tasks.forEach(function(t){var li=el('li',null,t.visible?'':'off'),w=el('div',null,'who'),ac=el('div',null,'act');
